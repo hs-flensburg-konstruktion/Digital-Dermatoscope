@@ -1,4 +1,4 @@
-# Dokumentation des Entwicklung Prozesses
+# Dokumentation des Entwicklungsprozesses
 
 ## 13.10. Interview mit einem Arzt
 ...
