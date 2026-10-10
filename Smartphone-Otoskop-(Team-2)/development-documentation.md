@@ -1,9 +1,9 @@
-#Dokumentation des Entwicklung Prozesses
+# Dokumentation des Entwicklung Prozesses
 
-##13.10. Interview mit einem Arzt
+## 13.10. Interview mit einem Arzt
 ...
 
-##06.10. Allgemeine Anforderungen und nächste Schritte definieren 
+## 06.10. Allgemeine Anforderungen und nächste Schritte definieren 
 
 Todo: 
 - Anforderungen für unser eigenes Projekt definieren
