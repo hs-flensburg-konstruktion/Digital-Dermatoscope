@@ -36,5 +36,5 @@ Bemaßungskorrektur: Nacharbeit der Maße und Passungen von Konzept 2
 Druck von Konzept 1: Anfertigung des ersten 3D-Drucks von Konzept 1 zur haptischen Bewertung und Passungsprobe der Kabelführung.
 Anforderungsliste & Funktionsstruktur: Feinjustierung und Aktualisierung der Dokumente anhand der Erkenntnisse aus dem ersten Drucktest.
 Erneuter Druck & Montage: Neudruck der korrigierten Bauteile von Konzept 1 und 2 und anschließende Prototypenmontage.
-Vergleich und Auswahl: Bewertung beider Konzepte nach den Anpassungen zur finalen Konzeptauswahl.
+Vergleich und Auswahl: Bewertung beider Konzepte nach den Anpassungen zur finalen Konzeptauswahl. ( 03.11.2026)
 
