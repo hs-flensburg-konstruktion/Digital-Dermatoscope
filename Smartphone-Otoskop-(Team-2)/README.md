@@ -1,26 +1,26 @@
 # Team 2 – Smartphone-Otoskop
 
 Entwicklung eines kompakten Smartphone-Otoskops.
-1.	Übersicht & Fortschritt
+1.	Übersicht & Fortschritt :
 In unserer Gruppe arbeiten wir gleichzeitig an zwei verschiedenen Konstruktionskonzepten für das digitale Otoskop. So konnten wir verschiedene Ansätze beim Gehäuse, der Handhabung und der Montage vergleichen
-2.	Erarbeitete Grundlagen
+2.	Erarbeitete Grundlagen :
  Anforderungsliste:
 	Erste Version der Anforderungsliste für das digitale Otoskop erstellt.
 	Status: Erstellt, wird im weiteren Projektverlauf nach den ersten Prototypentests noch feinjustiert und modifiziert.
                  Funktionsstruktur:
 	Erstellung der Funktionsstruktur zur Abbildung der Haupt- und Teilfunktionen 
-3.	Gegenüberstellung der Konstruktionskonzepte
-      -Konzept 1 
+3.	Gegenüberstellung der Konstruktionskonzepte :
+      -Konzept 1 :
 	Fokus: Kompaktes Kopfsystem mit integriertem Biegeschutz und fixer Klemmung. 
 	Bauteile: Kopf, Kabelführung, Kamerakopf und Sicherung. 
 	Besonderheit: Sehr kompakte Bauweise: schützt das Kabel direkt am Austritt vor Abknicken. 
-      -Konzept 2
+      -Konzept 2 :
 	Fokus: Modularer Gesamtaufbau mit Handgriff und separater Adapterhülse. 
 	Bauteile: Spekulum, Kopf Gehäuse, Griff, Kamera Einsatz, Bolzen und Kamerakopf. 
 	Besonderheit: Vollständige Trennung von Gehäusekopf und Handstück für ergonomische Führung und flexible Montage.
 
 
-4.	Komponenten- & Bestellübersicht
+4.	Komponenten- & Bestellübersicht :
   -Eigenfertigung (CAD / 3D-Druck):
 	Konzept 1: Kopf, Kabelführung, Sicherung
   Konzept 2: Spekulum, Kopf Gehäuse, Griff, Kamera Einsatz 
@@ -31,7 +31,7 @@ Standard-Spekula :	https://www.doccheckshop.de/p/103157-0-einmal-trichter/
 -Gedruckte Prototypen:
 Konzept 2:  Erster 3D-Drucktest wurde bereits durchgeführt. Dabei wurde festgestellt, dass einige Bemaßungen und Toleranzen noch nicht optimal passen und im CAD nachgearbeitet werden müssen. 
 Konzept 1: Bisher noch nicht ausgedruckt
-6.	Nächste Schritte
+6.	Nächste Schritte :
 Bemaßungskorrektur: Nacharbeit der Maße und Passungen von Konzept 2
 Druck von Konzept 1: Anfertigung des ersten 3D-Drucks von Konzept 1 zur haptischen Bewertung und Passungsprobe der Kabelführung.
 Anforderungsliste & Funktionsstruktur: Feinjustierung und Aktualisierung der Dokumente anhand der Erkenntnisse aus dem ersten Drucktest.
