@@ -36,6 +36,9 @@ Bemaßungskorrektur: Nacharbeit der Maße und Passungen von Konzept 2
 Druck von Konzept 1: Anfertigung des ersten 3D-Drucks von Konzept 1 zur haptischen Bewertung und Passungsprobe der Kabelführung.
 Anforderungsliste & Funktionsstruktur: Feinjustierung und Aktualisierung der Dokumente anhand der Erkenntnisse aus dem ersten Drucktest.
 Erneuter Druck & Montage: Neudruck der korrigierten Bauteile von Konzept 1 und 2 und anschließende Prototypenmontage.
-Vergleich und Auswahl: Bewertung beider Konzepte nach den Anpassungen zur finalen Konzeptauswahl.
-( 03.11.2026)
+Vergleich und Auswahl: Bewertung beider Konzepte nach den Anpassungen zur finalen Konzeptauswahl. ( 03.11.2026)
 
+Wir haben für die ersten Hauptbauteile normgerechte technische Zeichnungen nach DIN ISO angefertigt .
+ Ein wesentlicher Fokus lag auf den Form- und Lagetoleranzen für den FDM-3D-Druck: Hier wurde an allen Fügestellen und Schnapphaken ein Spaltmaß eingehalten, damit sich die gedruckten Bauteile präzise montieren und verstellen lassen, ohne zu klemmen.
+Bei der Handyhalterung und dem zugehörigen Einschub sorgt die innere Führungsschiene für eine formschlüssige Aufnahme des Smartphones sowie eine sichere Reibklemmung. Die Aussparungen im Grundkörper dienen der Material- und Gewichtsreduzierung, während der Anstellwinkel für eine ergonomische Bildablesung sorgt.
+Beim Otoskop-Kopf zeigen die Detailansichten den abgestuften Innenkanal mit exakter Winkelneigung für das Kameramodul sowie die integrierte Kabeldurchführung für den USB-Anschluss. Der vordere Konus fungiert als Aufnahmezapfen für medizinische Einweg-Ohrtrichter. Die 2D-Ableitungen enthalten vollständige Schnittansichten und sind über Positionsnummern der Hauptbaugruppe zugeordnet. Die restlichen Komponenten der Baugruppe werden in folgenden Iterationen detailliert abgeleitet. (10.11.2026)
