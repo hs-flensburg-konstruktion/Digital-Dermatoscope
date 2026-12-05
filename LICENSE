@@ -1,0 +1,19 @@
+Digital Dermatoskop Hochschule Flensburg
+Copyright (c) 2026 Mats Maacke and the Digital Dermatoskop Hochschule Flensburg contributors
+
+This project uses different licences for different kinds of content.
+The full licence texts are in the LICENSES/ folder.
+
+  Hardware design files            CERN-OHL-S-2.0   LICENSES/CERN-OHL-S-2.0.txt
+  (CAD/, Printfiles/)              CERN Open Hardware Licence Version 2 – Strongly Reciprocal
+
+  Firmware and software            MIT              LICENSES/MIT.txt
+
+  Documentation and images         CC-BY-SA-4.0     LICENSES/CC-BY-SA-4.0.txt
+  (README.md, Docs/, Images/)      Creative Commons Attribution-ShareAlike 4.0 International
+
+Source Location (CERN-OHL-S-2.0, section 4.1):
+  https://github.com/hs-flensburg-konstruktion/Digital-Dermatoscope
+
+This hardware is provided "as is" without any warranty. It is a student
+prototype and NOT a certified medical device.
