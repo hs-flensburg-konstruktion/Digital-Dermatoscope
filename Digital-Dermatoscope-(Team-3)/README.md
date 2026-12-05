@@ -85,8 +85,6 @@ LICENSES/      full licence texts
 
 To modify the design, start with [Docs/cad-guide.md](Docs/cad-guide.md).
 
-![Print bed](Images/printing/print_bed_iso.png)
-
 ## User test
 
 Peer review (blind test of the assembly guide) on 2026-12-08. Protocol: [Docs/testing.md](Docs/testing.md).
@@ -115,9 +113,3 @@ Each team member adds their own row and tasks.
 | Documentation and images (`README.md`, `Docs/`, `Images/`) | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
 
 Source location: https://github.com/hs-flensburg-konstruktion/Digital-Dermatoscope (folder `Digital-Dermatoscope-(Team-3)/`) – see [LICENSE](LICENSE).
-
-## Disclaimer
-
-This is a student prototype. It is **not** a certified medical device and must
-not be used for diagnosis. Li-ion batteries can be dangerous if damaged or
-short-circuited; always use a pack with a protection circuit.
