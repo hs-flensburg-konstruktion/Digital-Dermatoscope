@@ -1,6 +1,6 @@
 # 3D-Printing Guide
 
-All parts are designed for FDM printing **without support structures**.
+All parts are designed for FDM printing with **as few support structures as possible**.
 
 ## Virtual print bed
 
@@ -25,7 +25,7 @@ parts in the slicer each time.
 | Perimeters / walls | 3 |
 | Top / bottom | 4 / 4 layers |
 | Infill | 30 % gyroid (all parts) |
-| Supports | none |
+| Supports | only in the switch bore of the handle housing (horizontal Ø12.2 mm hole), none for the other parts |
 | Brim | 5 mm for the handle housing (tall, small footprint), none for the others |
 | Elephant-foot compensation | 0.15 mm (keeps press fits and the bayonet at nominal size) |
 
@@ -49,12 +49,12 @@ release agent (e.g. glue stick), PETG bonds very strongly to it.
 | 02 Light tube | skin side down | The saw-tooth light traps and the 31° internal transition are then self-supporting. |
 | 03 Optics plate | flat underside down | The underside is the reference surface for the tube; the XIAO cheeks grow upwards. |
 | 04 Locking bar | flat | The bending load acts along the layers. |
-| 05 Handle housing | standing, rear end down | Round cross-section without supports; the switch bore is teardrop-shaped (tip towards the skin side) and needs no support. |
+| 05 Handle housing | standing, rear end down | Round cross-section without supports; only the round switch bore needs support. |
 | 06 LED aperture | tube end down | small round part, roundest when printed standing |
 
 ## Post-processing
 
-1. Remove the brim and check all edges for strings, especially in the bayonet channels of the housing.
+1. Remove the brim and the support in the switch bore, and check all edges for strings, especially in the bayonet channels of the housing.
 2. Test-fit the light tube before installing the electronics: it must turn into the bayonet and click into its end position.
 3. Test-fit the LED aperture in its Ø6.4 mm bore; if it is too tight, ream it lightly by hand with a 6.4 mm drill.
 
