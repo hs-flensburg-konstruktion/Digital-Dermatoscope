@@ -91,12 +91,12 @@ The firmware is developed by Claas ([@ClaasDaneke](https://github.com/ClaasDanek
 
 | Person | Role |
 |---|---|
-| Mats Maacke | Mechanical design (CAD, printability, assembly, this documentation) |
+| Mats Maacke | Mechanical design (CAD, printability, assembly) |
 | Claas ([@ClaasDaneke](https://github.com/ClaasDaneke)) | Firmware – TODO (Claas): describe your tasks |
 | Henry ([@Henry-2828](https://github.com/Henry-2828)) | TODO (Henry): describe your tasks |
 | Santiago ([@SantiagoKempff](https://github.com/SantiagoKempff)) | TODO (Santiago): describe your tasks |
 
-Each team member adds their own row and tasks.
+
 
 ## Licence
 
