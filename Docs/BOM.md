@@ -1,6 +1,6 @@
 # Bill of Materials (BOM)
 
-State: prototype v5, 2026-12-04. Prices are indicative and must be checked.
+State: prototype v5, 2026-12-05. Prices are indicative and must be checked.
 
 ## 3D-printed parts
 
@@ -12,7 +12,7 @@ Mass estimated for PETG (1.27 g/cm³) with **30 % infill**, 3 perimeters and 4 t
 |---|---|---|---|---|---|---|
 | 02 | Light tube | 1 | PETG, black | 14.0 cm³ | ≈ 18 g | `CAD/STEP/02_Light_Tube.step`, `Printfiles/STL/02_Light_Tube.stl` |
 | 03 | Optics plate | 1 | PETG | 5.6 cm³ | ≈ 6.5 g | `CAD/STEP/03_Optics_Plate.step`, `Printfiles/STL/03_Optics_Plate.stl` |
-| 04 | Locking bar | 1 | PETG | 0.4 cm³ | ≈ 0.5 g | `CAD/STEP/04_Locking_Bar.step`, `Printfiles/STL/04_Locking_Bar.stl` |
+| 04 | Locking bar | 1 | PETG | 0.26 cm³ | ≈ 0.3 g | `CAD/STEP/04_Locking_Bar.step`, `Printfiles/STL/04_Locking_Bar.stl` |
 | 05 | Handle housing | 1 | PETG, white | 48.5 cm³ | ≈ 58 g | `CAD/STEP/05_Handle_Housing.step`, `Printfiles/STL/05_Handle_Housing.stl` |
 | 06 | LED aperture | 1 | PETG, black | 0.05 cm³ | ≈ 0.1 g | `CAD/STEP/06_LED_Aperture.step`, `Printfiles/STL/06_LED_Aperture.stl` |
 
