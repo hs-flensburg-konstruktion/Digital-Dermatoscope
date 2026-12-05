@@ -1,0 +1,69 @@
+# 3D-Printing Guide
+
+All parts are designed for FDM printing **without support structures**.
+
+## Virtual print bed
+
+All five parts in their print orientation on a 220 × 220 mm bed
+(e.g. Prusa MK3/MK4, Bambu A1/P1, Ender 3). The ready-made plate is included as
+**`Printfiles/3MF/Dermatoskop_print_plate_220x220.3mf`** and opens directly in the
+slicer (PrusaSlicer, Bambu Studio, Cura, OrcaSlicer).
+
+![Print bed, isometric](../Images/printing/print_bed_iso.png)
+![Print bed, top view](../Images/printing/print_bed_top.png)
+
+All parts are PETG, so the whole plate prints in one run. If you want the light tube and
+LED aperture in black and the housing in white, print in two runs and delete the other
+parts in the slicer each time.
+
+## Recommended settings
+
+| Setting | Value |
+|---|---|
+| Nozzle | 0.4 mm |
+| Layer height | 0.2 mm (0.16 mm for optics plate and LED aperture) |
+| Perimeters / walls | 3 |
+| Top / bottom | 4 / 4 layers |
+| Infill | 30 % gyroid (all parts) |
+| Supports | none |
+| Brim | 5 mm for the handle housing (tall, small footprint), none for the others |
+| Elephant-foot compensation | 0.15 mm (keeps press fits and the bayonet at nominal size) |
+
+TODO (Mats): replace with the settings actually used (printer, slicer, temperatures).
+
+## Material
+
+| Part | Material | Reason |
+|---|---|---|
+| all parts | **PETG** | The device is meant for use in high heat: PETG stays dimensionally stable up to about 75–80 °C, PLA softens from about 55 °C. The XIAO also heats up while streaming. PETG is tougher (drop test) and withstands alcohol disinfection better. |
+| Light tube, LED aperture | PETG **black, matte** | absorbs stray light |
+| Handle housing, optics plate, locking bar | PETG, any colour (e.g. white) | – |
+
+PETG guide values: nozzle 230–245 °C, bed 70–85 °C, part cooling fan 30–50 %. On smooth PEI use a
+release agent (e.g. glue stick), PETG bonds very strongly to it.
+
+## Orientation
+
+| Part | Orientation | Why |
+|---|---|---|
+| 02 Light tube | skin side down | The saw-tooth light traps and the 31° internal transition are then self-supporting. |
+| 03 Optics plate | flat underside down | The underside is the reference surface for the tube; the XIAO cheeks grow upwards. |
+| 04 Locking bar | flat | The bending load acts along the layers. |
+| 05 Handle housing | standing, rear end down | Round cross-section without supports; the switch bore is teardrop-shaped (tip towards the skin side) and needs no support. |
+| 06 LED aperture | tube end down | small round part, roundest when printed standing |
+
+## Post-processing
+
+1. Remove the brim and check all edges for strings, especially in the bayonet channels of the housing.
+2. Test-fit the light tube before installing the electronics: it must turn into the bayonet and click into its end position.
+3. Test-fit the LED aperture in its Ø6.4 mm bore; if it is too tight, ream it lightly by hand with a 6.4 mm drill.
+
+## Fits used
+
+| Pairing | Nominal | Clearance |
+|---|---|---|
+| moving parts (bayonet) | – | 0.35 mm |
+| centring fits | – | 0.25 mm |
+| XIAO in the optics plate | – | 0.3 mm, lead-in chamfers 0.8 mm |
+| LED aperture | pin Ø6.3 in bore Ø6.4 | guided by groove and rib |
+| battery clamping ribs | Ø18.1 for Ø18 cell | light clamping via flexible ribs |
