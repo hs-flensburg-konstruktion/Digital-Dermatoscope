@@ -62,13 +62,8 @@ Docs/
   BOM.md               bill of materials
   printing.md          3D-print parameters
   assembly.md          step-by-step assembly guide
-  wiring.md            electrical connections
-  design-process.md    design-thinking phases (Empathize -> Implement)
   design-rationale.md  key design decisions
-  cad-guide.md         how the CAD model is built and how to modify it
   known-issues.md      open points and ideas for v2.0
-  testing.md           user test protocol and results
-  ai-usage.md          transparency on AI-assisted design
 Images/        renders, photos, design evolution
 Firmware/      camera firmware for the XIAO (maintained by Claas, TODO)
 LICENSE        licence overview
@@ -79,15 +74,12 @@ LICENSES/      full licence texts
 
 1. Buy the parts in [Docs/BOM.md](Docs/BOM.md).
 2. Print the five parts with the settings in [Docs/printing.md](Docs/printing.md) – or open the ready plate `Printfiles/3MF/Dermatoskop_print_plate_220x220.3mf`.
-3. Wire the electronics as in [Docs/wiring.md](Docs/wiring.md).
-4. Assemble following [Docs/assembly.md](Docs/assembly.md).
-5. Flash the firmware (see *Firmware* below).
-
-To modify the design, start with [Docs/cad-guide.md](Docs/cad-guide.md).
+3. Assemble and wire following [Docs/assembly.md](Docs/assembly.md).
+4. Flash the firmware (see *Firmware* below).
 
 ## User test
 
-Peer review (blind test of the assembly guide) on 2026-12-08. Protocol: [Docs/testing.md](Docs/testing.md).
+Peer review (blind test of the assembly guide) on 2026-12-08.
 
 **TODO:** results and changes derived from the test.
 
