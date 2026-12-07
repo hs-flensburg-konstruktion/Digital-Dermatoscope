@@ -9,9 +9,6 @@ All five parts in their print orientation on a 220 × 220 mm bed
 **`Printfiles/3MF/Dermatoskop_print_plate_220x220.3mf`** and opens directly in the
 slicer (PrusaSlicer, Bambu Studio, Cura, OrcaSlicer).
 
-![Print bed, isometric](../Images/printing/print_bed_iso.png)
-![Print bed, top view](../Images/printing/print_bed_top.png)
-
 All parts are PETG, so the whole plate prints in one run. If you want the light tube and
 LED aperture in black and the housing in white, print in two runs and delete the other
 parts in the slicer each time.
