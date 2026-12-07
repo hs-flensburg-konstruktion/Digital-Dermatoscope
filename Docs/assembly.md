@@ -42,7 +42,7 @@ The latching switch sits **in series** between the socket and the XIAO (socket �
  red   (+) ── JST-PH ── switch E4 ──────────── BAT+
  black (−) ── JST-PH ───────────────────────── BAT−
 
-                                         GPIO (TODO) ── resistor E6 ── LED E5 (+)
+                                     D1 / GPIO2 ── resistor E6 12 Ω ── LED E5 (+)
                                          GND ────────────────────────── LED E5 (−)
 ```
 
@@ -51,7 +51,7 @@ The latching switch sits **in series** between the socket and the XIAO (socket �
 | Battery + | JST-PH socket E3, red | switch E4, pin 1 | AWG 26 red |
 | Switched + | switch E4, pin 2 | XIAO pad BAT+ | AWG 26 red |
 | Battery − | JST-PH socket E3, black | XIAO pad BAT− | AWG 26 black |
-| LED | XIAO GPIO **TODO** | resistor → LED anode | AWG 28 |
+| LED | XIAO pin D1 (GPIO2) | resistor E6 (12 Ω) → LED anode | AWG 28 |
 | LED return | LED cathode | XIAO GND | AWG 28 |
 
 Check the polarity of the socket against the battery plug **before** plugging in the battery:
@@ -72,8 +72,9 @@ Insert the LED from above into the aperture and route its wires next to the XIAO
 
 ## Step 7 – Battery
 Slide the battery pack into the shaft in the grip, **cable end first, towards the front** (skin side).
-The wide front section (Ø22.8 mm over 16 mm, no ribs) takes the bulge of the protection PCB. Behind it,
-the shaft is Ø19 mm and the flexible ribs leave Ø18.1 mm, so they clamp the battery.
+The wide front section (Ø23.3 mm over 33 mm, no ribs) takes the bulge of the protection PCB. Behind it,
+the shaft is Ø19.5 mm and the flexible ribs leave Ø18.7 mm (printed holes come out slightly smaller), so they clamp the battery. The battery wires
+run forward through the 3 mm slot in the sleeve.
 
 ## Step 8 – Close the device
 1. Plug the JST-PH plug of the battery into the socket soldered to the XIAO.
