@@ -13,7 +13,7 @@ bill of materials, assembly guide, design rationale) and firmware. It was develo
 Hochschule Flensburg, winter term 2026/27) as part of an open-source medical
 device ecosystem inspired by the [Glia Otoscope](https://github.com/GliaX/Otoscope).
 
-![Assembly](Images/renders/assembly_iso.png)
+![Digital dermatoscope v5](Images/renders/dermatoscope_v5_hero.png)
 
 > **Status:** Prototype v5 (CAD state 2026-12-04). Not a medical device. Not
 > clinically validated. For education and research only.
