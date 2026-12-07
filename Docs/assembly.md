@@ -6,7 +6,7 @@ for repair or recycling.
 > **TODO (Mats):** check every step on the v5 print and add one photo per step
 > (`Images/assembly/step_XX.jpg`). The peer-review blind test on 08.12. uses this guide.
 
-![Assembly animation](../Images/design-evolution/assembly_animation_v4.gif)
+![Exploded view: light tube, LED aperture, optics plate, locking bar, handle housing](../Images/renders/dermatoscope_v5_exploded.png)
 
 ## Overview
 
@@ -72,8 +72,8 @@ Insert the LED from above into the aperture and route its wires next to the XIAO
 
 ## Step 7 – Battery
 Slide the battery pack into the shaft in the grip, **cable end first, towards the front** (skin side).
-The wide front section (Ø19.6 mm, no ribs) takes the bulge of the protection PCB; the ribs further
-back clamp the battery.
+The wide front section (Ø22.8 mm over 16 mm, no ribs) takes the bulge of the protection PCB. Behind it,
+the shaft is Ø19 mm and the flexible ribs leave Ø18.1 mm, so they clamp the battery.
 
 ## Step 8 – Close the device
 1. Plug the JST-PH plug of the battery into the socket soldered to the XIAO.
