@@ -68,7 +68,9 @@ connector can no longer be reached, so the camera could not be reconnected.
 3. Slide the **locking bar (04)** across the XIAO into the bar slots; it holds the board down.
 
 ## Step 6 – LED
-Insert the LED from above into the aperture and route its wires next to the XIAO.
+Press the LED from above into its Ø5.3 mm bore in the optics plate until its collar sits on the socket.
+Three crush ribs clamp the Ø5 mm LED body (0.15 mm interference), so no glue is needed. Route its wires
+next to the XIAO.
 
 ## Step 7 – Battery
 Slide the battery pack into the shaft in the grip, **cable end first, towards the front** (skin side).
