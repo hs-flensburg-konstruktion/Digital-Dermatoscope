@@ -56,6 +56,7 @@ Overall length approx. 173 mm, max. diameter 43.2 mm.
 CAD/
   legacy/      earlier design states (v0, STL)
   Fusion360/   native, fully editable source (Autodesk Fusion archive .f3d)
+               + Dermatoskop_anpassen/ script to adapt the model to your parts
   STEP/        neutral exchange format, one file per part + assembly
 Printfiles/
   STL/         ready-to-slice meshes (mm)
@@ -66,6 +67,7 @@ Docs/
   assembly.md          step-by-step assembly guide
   design-rationale.md  key design decisions
   known-issues.md      open points and ideas for v2.0
+  customizing.md       adapt the CAD to your battery, camera and LED
 Images/        renders, photos, design evolution
 Firmware/      camera firmware for the XIAO (maintained by Claas, TODO)
 LICENSE        licence overview
@@ -78,6 +80,9 @@ LICENSES/      full licence texts
 2. Print the five parts with the settings in [Docs/printing.md](Docs/printing.md) – or open the ready plate `Printfiles/3MF/Dermatoskop_print_plate_220x220.3mf`.
 3. Assemble and wire following [Docs/assembly.md](Docs/assembly.md).
 4. Flash the firmware (see *Firmware* below).
+
+Your battery, camera or LED is slightly different? Enter your measured dimensions in the Fusion script
+described in [Docs/customizing.md](Docs/customizing.md) and export new print files.
 
 ## User test
 
