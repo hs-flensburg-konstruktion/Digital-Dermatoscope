@@ -28,7 +28,7 @@ device ecosystem inspired by the [Glia Otoscope](https://github.com/GliaX/Otosco
 | Keep a defined distance to the skin | Light tube (spacer cone) placed flat on the skin; the camera focus distance is fixed by the tube length |
 | Illuminate the skin | One 5 mm LED next to the XIAO, clamped by three crush ribs and guided by a press-fit LED aperture |
 | Suppress stray light | Saw-tooth light-trap grooves inside the black light tube |
-| Capture and transmit the image | XIAO ESP32S3 Sense (camera + Wi-Fi), camera module fixed separately in the optics plate |
+| Capture and transmit the image | XIAO ESP32S3 Sense (camera + Wi-Fi), camera module fixed separately in the optics plate, lens on the device axis |
 | Power | 3.7 V / 2600 mAh 18650 pack with protection PCB and JST-PH plug; a matching female JST-PH connector is soldered to the XIAO BAT pads, so the battery is simply plugged in; latching push button |
 | Assemble / repair without glue | Bayonet light tube clamps the optics plate (sandwich), XIAO held by a locking bar, camera by a spring tongue, LED aperture press-fit |
 
@@ -41,8 +41,6 @@ device ecosystem inspired by the [Glia Otoscope](https://github.com/GliaX/Otosco
 | 04 | Locking bar | `04_Locking_Bar` | PETG | flat |
 | 05 | Handle housing | `05_Handle_Housing` | PETG, white | standing, rear end down |
 | 06 | LED aperture | `06_LED_Aperture` | PETG, black | tube end down |
-
-**Variant – camera centred:** an alternative optics plate with the camera on the device axis (`Kamera_X` = 0 instead of −3.46 mm, spring-tongue preload 0.2 mm) is included as `03_Optics_Plate_camera_centred` (STEP and STL). It replaces part 03; all other parts stay the same.
 
 All parts are printed in **PETG** (heat resistance: the device is meant for use in hot climates and the XIAO heats up while streaming; PLA softens from about 55 °C).
 
