@@ -3,8 +3,9 @@
 Time: approx. 30 min (plus soldering). No glue, no screws: every connection can be undone
 for repair or recycling.
 
-> **TODO (Mats):** check every step on the v5 print and add one photo per step
-> (`Images/assembly/step_XX.jpg`). The peer-review blind test on 08.12. uses this guide.
+> Photos show the printed v5 prototype.
+> **TODO (Mats):** photo of connecting the battery (step 7.1) – the JST-PH socket (E3) is not yet
+> available.
 
 ![Exploded view: light tube, LED aperture, optics plate, locking bar, handle housing](../Images/renders/dermatoscope_v5_exploded.png)
 
@@ -17,21 +18,44 @@ skin  ->  [02 Light tube] -- bayonet --> [05 Handle housing]
                                      battery pack in the grip, switch on the thumb side
 ```
 
-## Step 1 – Prepare the printed parts
-Remove brim and strings, test-fit the light tube on the housing (see printing guide).
+**Before you start:** remove brim and strings from the printed parts and test-fit the light tube on
+the housing (see printing guide).
 
-## Step 2 – LED aperture
-Press the **LED aperture (06)** from below into the Ø6.4 mm bore of the **optics plate (03)**.
-The rib on the aperture must slide into the guide groove; this fixes its rotation.
+## Step 1 – Battery
+Insert the battery pack from the front into the shaft in the grip so that its **cable end points to the
+front** (skin side). The wide front section (Ø23.3 mm over 33 mm, no ribs) takes the bulge of the protection
+PCB. Behind it, the shaft is Ø19.5 mm and the flexible ribs leave Ø18.7 mm (printed holes come out slightly
+smaller), so they clamp the battery. The battery wires run forward through the 3 mm slot in the sleeve.
 
-## Step 3 – Switch
-Push the latching switch from outside through the bore on the thumb side of the **handle
-housing (05)** and tighten the nut from inside.
+**Insert the battery before the switch** (step 2): once the switch is mounted, the battery no longer fits
+past it.
 
-## Step 4 – Wiring
+![Battery in the grip, cable with JST-PH plug towards the front](../Images/assembly/step_01_battery_inserted.jpg)
+
+## Step 2 – Switch
+Before mounting, slide the rubber ring over the wires onto the switch body (there is little room inside
+the housing later). Push the latching switch from outside through the bore on the thumb side of the
+**handle housing (05)** and lead its wires out through the front opening. From inside, place the nut over
+the rubber ring and screw both tight. **Tip:** pull the switch slightly forward (towards the front
+opening) to get more room while fitting the ring and the nut, then push it back into the bore.
+
+![Pre-wired latching switch with rubber ring](../Images/assembly/step_02_switch.jpg)
+
+![Switch pushed through the bore, wires led out at the front](../Images/assembly/step_02_switch_inserted.jpg)
+
+![Switch mounted, seen from the thumb side](../Images/assembly/step_02_switch_outside.jpg)
+
+![Battery and switch wires led out of the front opening](../Images/assembly/step_02_wires_front.jpg)
+
+## Step 3 – Wiring
+> **TODO (Henry, [@Henry-2828](https://github.com/Henry-2828)):** document the wiring – photos of the soldered
+> connections (BAT pads, switch, LED with resistor) and a check of the table below against the real build.
+
 With the switch already in the housing, solder the JST-PH socket (E3) for the battery, the switch
 and the LED to the XIAO as shown below. Keep the housing next to the optics plate while soldering
 and leave the wires long enough to insert the plate later.
+
+![XIAO in the optics plate with the battery and LED wires soldered](../Images/assembly/step_03_wiring.jpg)
 
 Power comes from the battery pack via the **BAT+ / BAT− solder pads on the underside of the XIAO**,
 not via USB-C. The battery itself is not soldered: it is plugged into the JST-PH socket later.
@@ -57,32 +81,44 @@ The latching switch sits **in series** between the socket and the XIAO (socket �
 Check the polarity of the socket against the battery plug **before** plugging in the battery:
 the pin assignment of JST-PH batteries is not standardised.
 
-## Step 5 – XIAO with camera
-**Do not unplug the camera from the XIAO.** Once the XIAO sits in the optics plate, the FPC
-connector can no longer be reached, so the camera could not be reconnected.
-1. Hold the XIAO with the camera attached and place the camera from above into its pocket in the
-   optics plate. The spring tongue (SD-card side) pushes it against the stop on the opposite side;
-   four crush ribs centre the lens holder.
-2. Lower the XIAO between the two cheeks of the optics plate (the lead-in chamfers guide it).
-   The microSD slot must remain accessible.
-3. Slide the **locking bar (04)** across the XIAO into the bar slots; it holds the board down.
+## Step 4 – XIAO with camera
+1. **Unplug the Sense expansion board (with the camera attached) from the XIAO** (board-to-board
+   connector). Leave the camera plugged into the expansion board.
+2. Place the expansion board from above into the optics plate so that the camera sits in its pocket.
+   The spring tongue (SD-card side) pushes the camera against the stop on the opposite side; four crush
+   ribs centre the lens holder.
 
-## Step 6 – LED
+   ![Camera in its pocket, expansion board above it between the cheeks](../Images/assembly/step_04_camera_in_pocket.jpg)
+3. Plug the XIAO back onto the expansion board, lowering it between the two cheeks of the optics plate
+   (the lead-in chamfers guide it). The microSD slot must remain accessible.
+
+   ![XIAO between the cheeks, USB-C and microSD side visible](../Images/assembly/step_04_xiao_between_cheeks.jpg)
+4. Slide the **locking bar (04)** across the XIAO into the bar slots; it holds the board down.
+
+   ![Locking bar (black) across the XIAO, seated in the slots of both cheeks](../Images/assembly/step_04_locking_bar.jpg)
+
+## Step 5 – LED
 Press the LED from above into its Ø5.3 mm bore in the optics plate until its collar sits on the socket.
 Three crush ribs clamp the Ø5 mm LED body (0.15 mm interference), so no glue is needed. Route its wires
 next to the XIAO.
 
-## Step 7 – Battery
-Slide the battery pack into the shaft in the grip, **cable end first, towards the front** (skin side).
-The wide front section (Ø23.3 mm over 33 mm, no ribs) takes the bulge of the protection PCB. Behind it,
-the shaft is Ø19.5 mm and the flexible ribs leave Ø18.7 mm (printed holes come out slightly smaller), so they clamp the battery. The battery wires
-run forward through the 3 mm slot in the sleeve.
+![LED pressed into its bore next to the XIAO](../Images/assembly/step_05_led_inserted.jpg)
 
-## Step 8 – Close the device
+![Top view: XIAO, LED and wires on the optics plate](../Images/assembly/step_05_top_view.jpg)
+
+## Step 6 – LED aperture
+Press the **LED aperture (06)** from below into the Ø6.4 mm bore of the **optics plate (03)**.
+The rib on the aperture must slide into the guide groove; this fixes its rotation.
+
+![Underside of the optics plate: LED aperture (black) pressed in next to the camera opening](../Images/assembly/step_06_led_aperture.jpg)
+
+## Step 7 – Close the device
 1. Plug the JST-PH plug of the battery into the socket soldered to the XIAO.
 2. Insert the optics plate into the front of the housing.
 3. Put on the **light tube (02)**, align the three lugs with the bayonet channels and turn it until
    it clicks into its end position. The tube clamps the optics plate.
+
+![View into the light tube from the skin side: camera lens and LED](../Images/assembly/step_07_skin_side_view.jpg)
 
 ## Disassembly
 In reverse order. Turn the light tube back and remove it; everything else comes apart by hand.
