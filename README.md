@@ -57,6 +57,7 @@ CAD/
   legacy/      earlier design states (v0, STL)
   Fusion360/   native, fully editable source (Autodesk Fusion archive .f3d)
                + Dermatoskop_anpassen/ script to adapt the model to your parts
+               + Dermatoskop_v5_customizable.zip (model + script in one download)
   STEP/        neutral exchange format, one file per part + assembly
 Printfiles/
   STL/         ready-to-slice meshes (mm)
@@ -83,6 +84,9 @@ LICENSES/      full licence texts
 
 Your battery, camera or LED is slightly different? Enter your measured dimensions in the Fusion script
 described in [Docs/customizing.md](Docs/customizing.md) and export new print files.
+The script cannot be stored inside the `.f3d` file, so model and script come as one download:
+[CAD/Fusion360/Dermatoskop_v5_customizable.zip](CAD/Fusion360/Dermatoskop_v5_customizable.zip)
+(unzip, open the `.f3d`, then add the `Dermatoskop_anpassen` folder via Shift+S → **+ → Add script from folder**).
 
 ## User test
 
