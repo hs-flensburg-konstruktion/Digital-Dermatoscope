@@ -5,8 +5,7 @@ State: prototype v5, 2026-12-07. Prices are indicative and must be checked.
 ## 3D-printed parts
 
 All parts are printed in **PETG** (heat resistance, see printing guide).
-
-Mass estimated for PETG (1.27 g/cm³) with **30 % infill**, 3 perimeters and 4 top/bottom layers. Most walls are only 2 mm thick, so the perimeters fill them completely; infill only matters in the thicker areas, so the mass is close to a solid part. The real v5 print weighed 70 g in total, about 14 % below the estimate.
+The real v5 print weighed 70 g in total,
 
 | No. | Part | Qty | Material | CAD volume | Mass (30 % infill) | Files |
 |---|---|---|---|---|---|---|
