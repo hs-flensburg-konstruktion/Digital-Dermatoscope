@@ -4,8 +4,6 @@ Time: approx. 30 min (plus soldering). No glue, no screws: every connection can 
 for repair or recycling.
 
 > Photos show the printed v5 prototype.
-> **TODO (Mats):** photo of connecting the battery (step 7.1) – the JST-PH socket (E3) is not yet
-> available.
 
 ![Exploded view: light tube, LED aperture, optics plate, locking bar, handle housing](../Images/renders/dermatoscope_v5_exploded.png)
 
@@ -111,7 +109,7 @@ The rib on the aperture must slide into the guide groove; this fixes its rotatio
 ![Underside of the optics plate: LED aperture (black) pressed in next to the camera opening](../Images/assembly/step_06_led_aperture.jpg)
 
 ## Step 7 – Close the device
-1. Plug the JST-PH plug of the battery into the socket soldered to the XIAO.
+1. Plug the JST-PH plug of the battery (see photo in step 1) into the socket soldered to the XIAO.
 2. Insert the optics plate into the front of the housing.
 3. Put on the **light tube (02)**, align the three lugs with the bayonet channels and turn it until
    it clicks into its end position. The tube clamps the optics plate.
