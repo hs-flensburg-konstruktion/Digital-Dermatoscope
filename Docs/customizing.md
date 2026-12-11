@@ -9,7 +9,7 @@ Files:
 
 | File | Purpose |
 |---|---|
-| [`CAD/Fusion360/Dermatoskop_v5_customizable.f3d`](../CAD/Fusion360/Dermatoskop_v5_customizable.f3d?raw=true) | Parametric v5 model (camera-centred variant, `Kamera_X` = 0) to open with the script |
+| [`CAD/Fusion360/Dermatoskop_v5_customizable.f3d`](../CAD/Fusion360/Dermatoskop_v5_customizable.f3d?raw=true) | Parametric v5 model (camera on the device axis, `Kamera_X` = 0) to open with the script |
 | [`CAD/Fusion360/Dermatoskop_anpassen/`](../CAD/Fusion360/Dermatoskop_anpassen) | The Fusion script (`.py` + `.manifest`); keep both files in this folder |
 | [`CAD/Fusion360/Dermatoskop_v5_customizable.zip`](../CAD/Fusion360/Dermatoskop_v5_customizable.zip?raw=true) | **Click to download.** Both of the above in one download (plus `HOW_TO_USE.txt`). Fusion cannot store a script inside an `.f3d`, so download this ZIP and unzip it |
 
