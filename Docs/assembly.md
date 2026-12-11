@@ -94,9 +94,9 @@ the pin assignment of JST-PH batteries is not standardised.
    ![Locking bar (black) across the XIAO, seated in the slots of both cheeks](../Images/assembly/step_04_locking_bar.jpg)
 
 ## Step 5 – LED
-Press the LED from above into its Ø5.3 mm bore in the optics plate until its collar sits on the socket.
-Three crush ribs clamp the Ø5 mm LED body (0.15 mm interference), so no glue is needed. Route its wires
-next to the XIAO.
+Press the LED from above into its Ø5.2 mm bore in the optics plate until the three snap fingers click over its
+collar and the collar sits on the socket. The hooks overlap the collar by 0.25 mm, so the LED cannot be pushed
+out and no glue is needed. Route its wires next to the XIAO.
 
 ![LED pressed into its bore next to the XIAO](../Images/assembly/step_05_led_inserted.jpg)
 
