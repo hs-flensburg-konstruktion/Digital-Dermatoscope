@@ -63,5 +63,5 @@ release agent (e.g. glue stick), PETG bonds very strongly to it.
 | centring fits | – | 0.25 mm |
 | XIAO in the optics plate | – | 0.3 mm, lead-in chamfers 0.8 mm |
 | LED aperture | pin Ø6.3 in bore Ø6.4 | guided by groove and rib |
-| LED (Ø5 mm) | bore Ø5.3 with 3 crush ribs | ribs clamp on Ø4.85 (0.15 mm interference), 30° lead-in |
+| LED (Ø5 mm, collar Ø5.8 × 1 mm) | bore Ø5.2, 3 snap fingers around the collar | hooks overlap the collar by 0.25 mm, 0.1 mm radial and axial clearance |
 | battery clamping ribs | Ø18.7 nominal for Ø18.5 cell (measured) | printed holes come out slightly smaller, so the flexible ribs clamp lightly; shaft bore Ø19.5 |
