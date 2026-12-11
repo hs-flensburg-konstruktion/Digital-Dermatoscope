@@ -85,7 +85,7 @@ LICENSES/      full licence texts
 Your battery, camera or LED is slightly different? Enter your measured dimensions in the Fusion script
 described in [Docs/customizing.md](Docs/customizing.md) and export new print files.
 The script cannot be stored inside the `.f3d` file, so model and script come as one download:
-[CAD/Fusion360/Dermatoskop_v5_customizable.zip](CAD/Fusion360/Dermatoskop_v5_customizable.zip)
+[**Download Dermatoskop_v5_customizable.zip**](CAD/Fusion360/Dermatoskop_v5_customizable.zip?raw=true)
 (unzip, open the `.f3d`, then add the `Dermatoskop_anpassen` folder via Shift+S → **+ → Add script from folder**).
 
 ## User test
