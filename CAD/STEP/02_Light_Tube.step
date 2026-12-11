@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ '2_Lichttubus.step',
-/* time_stamp */ '2026-12-05T21:03:13+01:00',
+/* time_stamp */ '2026-12-11T14:09:20+01:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -2644,7 +2644,7 @@ SOLID_ANGLE_UNIT()
 #2508=PRODUCT_DEFINITION_SHAPE('',$,#2511);
 #2509=SHAPE_REPRESENTATION('',(#1279),#2501);
 #2510=PRODUCT_DEFINITION_CONTEXT('part definition',#2515,'design');
-#2511=PRODUCT_DEFINITION('2026-12-05-21-03-13-031','2 Lichttubus',#2512,
+#2511=PRODUCT_DEFINITION('2026-12-11-14-09-20-007','2 Lichttubus',#2512,
 #2510);
 #2512=PRODUCT_DEFINITION_FORMATION('',$,#2517);
 #2513=PRODUCT_RELATED_PRODUCT_CATEGORY('2 Lichttubus','2 Lichttubus',(#2517));
@@ -2653,7 +2653,7 @@ SOLID_ANGLE_UNIT()
 #2515=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #2516=PRODUCT_CONTEXT('part definition',#2515,'mechanical');
-#2517=PRODUCT('2026-12-05-21-03-13-031','2 Lichttubus',$,(#2516));
+#2517=PRODUCT('2026-12-11-14-09-20-007','2 Lichttubus',$,(#2516));
 #2518=PRESENTATION_STYLE_ASSIGNMENT((#2519));
 #2519=SURFACE_STYLE_USAGE(.BOTH.,#2520);
 #2520=SURFACE_SIDE_STYLE('',(#2521));

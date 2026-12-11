@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ '5_Griffgehaeuse.step',
-/* time_stamp */ '2026-12-07T11:02:20+01:00',
+/* time_stamp */ '2026-12-11T14:09:21+01:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -6851,7 +6851,7 @@ SOLID_ANGLE_UNIT()
 #6047=PRODUCT_DEFINITION_SHAPE('',$,#6050);
 #6048=SHAPE_REPRESENTATION('',(#2233),#6040);
 #6049=PRODUCT_DEFINITION_CONTEXT('part definition',#6054,'design');
-#6050=PRODUCT_DEFINITION('2026-12-07-11-02-20-381','5 Griffgehaeuse',#6051,
+#6050=PRODUCT_DEFINITION('2026-12-11-14-09-21-587','5 Griffgehaeuse',#6051,
 #6049);
 #6051=PRODUCT_DEFINITION_FORMATION('',$,#6056);
 #6052=PRODUCT_RELATED_PRODUCT_CATEGORY('5 Griffgehaeuse',
@@ -6861,7 +6861,7 @@ SOLID_ANGLE_UNIT()
 #6054=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #6055=PRODUCT_CONTEXT('part definition',#6054,'mechanical');
-#6056=PRODUCT('2026-12-07-11-02-20-381','5 Griffgehaeuse',$,(#6055));
+#6056=PRODUCT('2026-12-11-14-09-21-587','5 Griffgehaeuse',$,(#6055));
 #6057=PRESENTATION_STYLE_ASSIGNMENT((#6058));
 #6058=SURFACE_STYLE_USAGE(.BOTH.,#6059);
 #6059=SURFACE_SIDE_STYLE('',(#6060));

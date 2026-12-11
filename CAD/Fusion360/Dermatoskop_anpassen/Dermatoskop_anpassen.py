@@ -1,7 +1,7 @@
 # Dermatoskop anpassen - Fusion-Skript
 # Eingabedialog fuer die wichtigsten Masse (Akku, Kamera, LED, Platine, Tubus).
 # Setzt die Benutzerparameter des aktiven parametrischen Modells (Dermatoskop v5 und Varianten),
-# berechnet abgeleitete Groessen (Bohrungen, Klemmrippen mit Druckzugabe), baut neu auf
+# berechnet abgeleitete Groessen (Bohrungen, Akku-Klemmrippen mit Druckzugabe, LED-Rasthaken), baut neu auf
 # und exportiert auf Wunsch STEP/STL je Druckteil.
 # Das Dokument wird NICHT gespeichert. Rueckgaengig: Strg/Cmd+Z oder Dokument ohne Speichern schliessen.
 
@@ -15,50 +15,59 @@ handlers = []
 # (id, Parameter oder None fuer reine Rechengroesse, Beschriftung, Tooltip)
 GROUPS = [
     ('Akku (18650)', [
-        ('Akku_D', 'Akku_D', 'Akku-Durchmesser (gemessen)', 'Gemessen inkl. Folie. Bohrung = Akku_D + 2 x Spiel radial.'),
+        ('Akku_D', 'Akku_D', 'Akku-Durchmesser', 'Mit Messschieber gemessen, inkl. Folie.'),
         ('Akku_L', 'Akku_L', 'Akku-Laenge', 'Schachtboden wandert mit, Griff wird entsprechend laenger.'),
-        ('Akku_Spiel_R', 'Akku_Spiel_R', 'Spiel radial (je Seite)', 'Bohrung = Akku_D + 2 x dieses Spiel.'),
-        ('Klemm_Zugabe', None, 'Klemm-Zugabe (Druckschwund)', 'Rippen-Klemmdurchmesser = Akku_D + Zugabe. Gedruckte Bohrungen fallen kleiner aus; 0,2 mm hat bei Akku 18,5 gepasst (Klemme 18,7).'),
-        ('Akku_Wulst_L', 'Akku_Wulst_L', 'Wulst-Freiraum Laenge', 'Laenge dieses Freiraums.'),
+        ('Akku_Wulst_L', 'Akku_Wulst_L', 'Freistich Akkukabel (Laenge)', 'Ab Schachtanfang ohne Huelse und ohne Klemmrippen, damit die seitlich austretenden Akkukabel Platz haben. Die Klemmrippen beginnen erst danach.'),
     ]),
     ('Kamera', [
         ('Kamera_Modul', 'Kamera_Modul', 'Kameramodul Kantenlaenge', 'Gemessene Kante der quadratischen Platine.'),
-        ('Kamera_Spiel', 'Kamera_Spiel', 'Spiel je Seite', 'Tasche = Modul + 2 x Spiel.'),
         ('Kamera_Bohrung_D', 'Kamera_Bohrung_D', 'Objektivbohrung', 'Durchmesser der Bohrung fuer das Objektiv.'),
-        ('Kamera_X', 'Kamera_X', 'Kamera-Achse X', '0 = Tubusmitte.'),
-        ('Federzunge_Ueberstand', 'Federzunge_Ueberstand', 'Federzunge Ueberstand', 'Vorspannung = Ueberstand + Anschlag - 2 x Spiel.'),
     ]),
-    ('LED', [
-        ('LED_D', 'LED_D', 'LED-Durchmesser (gemessen)', 'Koerper unterhalb des Kragens.'),
-        ('LED_Bohrung_Spiel', 'LED_Bohrung_Spiel', 'Bohrungsspiel', 'Bohrung zwischen den Rippen = LED_D + Spiel.'),
-        ('LED_Klemm_Uebermass', 'LED_Klemm_Uebermass', 'Klemm-Uebermass Rippen', 'Rippenspitzen auf Kreis LED_D - Uebermass.'),
+    ('LED (5 mm)', [
+        ('LED_D', 'LED_D', 'LED-Koerper Durchmesser', 'Gemessen knapp unter dem Kragen.'),
+        ('LED_Kragen_D', 'LED_Kragen_D', 'Kragen-Durchmesser', 'Gemessen am Kragen (Rand am Beinchen-Ende).'),
+        ('LED_Kragen_H', 'LED_Kragen_H', 'Kragen-Hoehe', 'Dicke des Kragens.'),
     ]),
     ('Platine XIAO', [
         ('XIAO_L', 'XIAO_L', 'Platinenlaenge', ''),
-        ('XIAO_B', 'XIAO_B', 'Platinenbreite', 'Wangen wandern mit (XIAO_Spiel je Seite).'),
-        ('XIAO_Platine_Dicke', 'XIAO_Platine_Dicke', 'Platinendicke', 'Riegel-Unterkante wandert mit.'),
+        ('XIAO_B', 'XIAO_B', 'Platinenbreite', 'Wangen wandern mit.'),
+        ('XIAO_Platine_Dicke', 'XIAO_Platine_Dicke', 'Platinendicke', 'Riegel wandert mit.'),
     ]),
     ('Tubus', [
         ('Tubus_Laenge', 'Tubus_Laenge', 'Tubuslaenge', 'Von Stutzen-Oberkante bis Hautseite; Lichtfallen-Anzahl passt sich an.'),
     ]),
 ]
 
+# Spiele und Vorspannungen bleiben wie im erprobten Modell (Stand 2026-12-11) und werden NICHT abgefragt.
+# Eingegeben werden nur Messmasse; Bohrungen, Taschen und Klemmungen werden daraus mit diesen Werten berechnet.
+FIXED = {
+    'Akku_Spiel_R': 0.5,          # Akkubohrung = Akku_D + 1,0
+    'Klemm_Zugabe': 0.2,          # Klemmrippen-Durchmesser = Akku_D + 0,2 (hat bei 18,5 gepasst)
+    'Kamera_Spiel': 0.3,          # Kameratasche = Modul + 0,6
+    'Federzunge_Ueberstand': 0.5, # Federzungen-Vorspannung 0,2 mm
+    'Kamera_X': 0.0,              # Kamera mittig
+    'LED_Bohrung_Spiel': 0.2,     # LED-Bohrung = LED_D + 0,2
+    'LED_Rast_Uebergriff': 0.25,  # Rastnase greift 0,25 mm ueber den Kragen
+}
+FIXED_PARAMS = ('Akku_Spiel_R', 'Kamera_Spiel', 'Federzunge_Ueberstand', 'Kamera_X', 'LED_Bohrung_Spiel')
 
-# Zulaessige Bereiche (mm). In Fusion getestet (2026-12-09): an den Grenzen baut das Modell fehlerfrei auf,
+
+# Zulaessige Bereiche (mm). In Fusion getestet (2026-12-09, LED-Rasthaken 2026-12-11): an den Grenzen baut das Modell fehlerfrei auf,
 # kein Teil zerfaellt, keine neuen Ueberschneidungen zwischen den Teilen, Topologie der Teile unveraendert.
 LIMITS = {
     'Akku_D': (17.5, 19.0), 'Akku_L': (60.0, 70.0), 'Akku_Spiel_R': (0.2, 1.0), 'Klemm_Zugabe': (0.0, 0.6),
     'Akku_Wulst_L': (20.0, 45.0),
     'Kamera_Modul': (7.65, 8.5), 'Kamera_Spiel': (0.12, 0.5), 'Kamera_Bohrung_D': (6.0, 7.6),
     'Kamera_X': (-1.0, 1.0), 'Federzunge_Ueberstand': (0.2, 0.65),
-    'LED_D': (4.7, 5.3), 'LED_Bohrung_Spiel': (0.1, 0.4), 'LED_Klemm_Uebermass': (0.0, 0.25),
+    'LED_D': (4.7, 5.3), 'LED_Bohrung_Spiel': (0.1, 0.4),
+    'LED_Kragen_D': (5.5, 6.0), 'LED_Kragen_H': (0.6, 1.6), 'LED_Rast_Uebergriff': (0.1, 0.4),
     'XIAO_L': (20.5, 21.5), 'XIAO_B': (17.5, 18.2), 'XIAO_Platine_Dicke': (1.0, 1.6),
     'Tubus_Laenge': (40.0, 60.0),
 }
 # Bereiche fuer kombinierte Groessen (mm)
 COMBO = {
     'Akkubohrung': (18.0, 21.0), 'Rippenhoehe': (0.1, 0.9), 'Kameratasche': (8.25, 9.1),
-    'Vorspannung': (0.05, 0.4), 'LED-Bohrung': (5.0, 5.6), 'LED-Rippenkreis': (4.75, 5.3),
+    'Vorspannung': (0.05, 0.4), 'LED-Bohrung': (5.0, 5.6), 'LED-Kragenauflage': (0.3, 1.0), 'LED-Rastnase innen': (5.0, 5.8),
 }
 WULST_ZUGABE = 0.05  # Wulst-Freiraum schneidet die Akkuhuelse komplett weg (+0,05 mm)
 
@@ -93,6 +102,19 @@ def current_values(design):
 def derive(v, design=None):
     """Abgeleitete Parameter aus den Eingaben. Gibt (params, info, fehler) zurueck."""
     params, info, err = {}, [], []
+    v = dict(v)
+    for k, val in FIXED.items():
+        v[k] = val
+    for k in FIXED_PARAMS:
+        params[k] = FIXED[k]
+    info.append('Spiele und Vorspannungen wie im erprobten Modell (nicht einstellbar)')
+    if 'LED_D' in v and 'LED_Kragen_D' in v:
+        # gleiche Rastnase wie im Modell; nur falls der Kragen sehr schmal ist, wird der Uebergriff begrenzt
+        ueb = min(FIXED['LED_Rast_Uebergriff'], (v['LED_Kragen_D'] - v['LED_D'] - FIXED['LED_Bohrung_Spiel']) / 2)
+        v['LED_Rast_Uebergriff'] = ueb
+        params['LED_Rast_Uebergriff'] = ueb
+        if ueb < 0.1 - 1e-6:
+            err.append('LED-Kragen zu schmal fuer die Rastnase (Kragen-Durchmesser mindestens LED-Koerper + 0,5 mm)')
     for _, items in GROUPS:
         for iid, pname, label, _ in items:
             if pname and iid in v:
@@ -113,7 +135,7 @@ def derive(v, design=None):
         if design and design.userParameters.itemByName('Akkuhuelse_Wand'):
             huelse = mm(design.userParameters.itemByName('Akkuhuelse_Wand'))
         params['Akku_Wulst_R'] = bohrung / 2 + huelse + WULST_ZUGABE
-        info.append('Wulst-Freiraum Radius %.2f mm (Huelse dort ganz entfernt)' % params['Akku_Wulst_R'])
+        info.append('Freistich Akkukabel Radius %.2f mm (Huelse und Klemmrippen dort entfernt)' % params['Akku_Wulst_R'])
     if 'Kamera_Modul' in v and 'Kamera_Spiel' in v:
         info.append('Kameratasche %.2f mm' % (v['Kamera_Modul'] + 2 * v['Kamera_Spiel']))
         check_combo('Kameratasche', v['Kamera_Modul'] + 2 * v['Kamera_Spiel'], err)
@@ -130,18 +152,21 @@ def derive(v, design=None):
             zunge = v['Kamera_X'] - T / 2 + v['Federzunge_Ueberstand']   # Spitze Federzunge (-X)
             stopp = v['Kamera_X'] + T / 2 - anschlag                      # Anschlag (+X)
             if zunge > -r - 0.02:
-                err.append('Federzunge ragt in die Objektivbohrung (Kamera_X kleiner, Ueberstand kleiner oder Tasche groesser waehlen)')
+                err.append('Objektivbohrung zu gross fuer dieses Kameramodul (Federzunge ragt hinein)')
             if stopp < r + 0.02:
-                err.append('Anschlag ragt in die Objektivbohrung (Kamera_X groesser oder Tasche groesser waehlen)')
+                err.append('Objektivbohrung zu gross fuer dieses Kameramodul (Anschlag ragt hinein)')
     if 'LED_D' in v:
         if 'LED_Bohrung_Spiel' in v:
             info.append('LED-Bohrung %.2f mm' % (v['LED_D'] + v['LED_Bohrung_Spiel']))
             check_combo('LED-Bohrung', v['LED_D'] + v['LED_Bohrung_Spiel'], err)
-        if 'LED_Klemm_Uebermass' in v:
-            info.append('LED-Rippenkreis %.2f mm' % (v['LED_D'] - v['LED_Klemm_Uebermass']))
-            check_combo('LED-Rippenkreis', v['LED_D'] - v['LED_Klemm_Uebermass'], err)
-            if 'LED_Bohrung_Spiel' in v and v['LED_Bohrung_Spiel'] + v['LED_Klemm_Uebermass'] > 0.55 + 1e-6:
-                err.append('LED-Rippen zu hoch: Bohrungsspiel + Klemm-Uebermass hoechstens 0,55 mm')
+        if all(k in v for k in ('LED_Bohrung_Spiel', 'LED_Kragen_D', 'LED_Rast_Uebergriff')):
+            bohr = v['LED_D'] + v['LED_Bohrung_Spiel']
+            nase = v['LED_Kragen_D'] - 2 * v['LED_Rast_Uebergriff']
+            info.append('LED-Kragen liegt %.2f mm je Seite auf, Rastnase innen %.2f mm' % ((v['LED_Kragen_D'] - bohr) / 2, nase))
+            check_combo('LED-Kragenauflage', v['LED_Kragen_D'] - bohr, err)
+            check_combo('LED-Rastnase innen', nase, err)
+            if nase < bohr - 1e-6:
+                err.append('Rastnase ragt in die LED-Bohrung: Kragen-Durchmesser - 2 x Uebergriff muss mindestens LED_D + Bohrungsspiel sein')
     return params, info, err
 
 
@@ -150,6 +175,8 @@ def health(design):
     tl = design.timeline
     for i in range(tl.count):
         it = tl.item(i)
+        if it.isSuppressed:
+            continue  # unterdrueckte Features (z.B. alte LED-Quetschrippen) zaehlen nicht
         if it.healthState != adsk.fusion.FeatureHealthStates.HealthyFeatureHealthState:
             try:
                 nm = it.entity.name
