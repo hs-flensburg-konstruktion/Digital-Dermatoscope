@@ -43,8 +43,6 @@ opening) to get more room while fitting the ring and the nut, then push it back 
 
 ![Switch pushed through the bore, wires led out at the front](../Images/assembly/step_02_switch_inserted.jpg)
 
-![Switch mounted, seen from the thumb side](../Images/assembly/step_02_switch_outside.jpg)
-
 ![Battery and switch wires led out of the front opening](../Images/assembly/step_02_wires_front.jpg)
 
 ## Step 3 – Wiring
@@ -119,6 +117,8 @@ The rib on the aperture must slide into the guide groove; this fixes its rotatio
    it clicks into its end position. The tube clamps the optics plate.
 
 ![View into the light tube from the skin side: camera lens and LED](../Images/assembly/step_07_skin_side_view.jpg)
+
+![Fully assembled dermatoscope, switch on the thumb side](../Images/assembly/step_02_switch_outside.jpg)
 
 ## Disassembly
 In reverse order. Turn the light tube back and remove it; everything else comes apart by hand.
