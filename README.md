@@ -26,7 +26,7 @@ device ecosystem inspired by the [Glia Otoscope](https://github.com/GliaX/Otosco
 |---|---|
 | Hold the device | Waisted, one-hand handle housing with thumb rest; battery in the grip so the centre of mass sits in the hand |
 | Keep a defined distance to the skin | Light tube (spacer cone) placed flat on the skin; the camera focus distance is fixed by the tube length |
-| Illuminate the skin | One 5 mm LED next to the XIAO, clamped by three crush ribs and guided by a press-fit LED aperture |
+| Illuminate the skin | One 5 mm LED next to the XIAO, held by three snap fingers over its collar and guided by a press-fit LED aperture |
 | Suppress stray light | Saw-tooth light-trap grooves inside the black light tube |
 | Capture and transmit the image | XIAO ESP32S3 Sense (camera + Wi-Fi), camera module fixed separately in the optics plate, lens on the device axis |
 | Power | 3.7 V / 2600 mAh 18650 pack with protection PCB and JST-PH plug; a matching female JST-PH connector is soldered to the XIAO BAT pads, so the battery is simply plugged in; latching push button |
