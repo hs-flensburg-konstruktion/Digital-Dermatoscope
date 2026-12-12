@@ -99,7 +99,7 @@ The firmware is developed by Claas ([@ClaasDaneke](https://github.com/ClaasDanek
 | Person | Role |
 |---|---|
 | Mats Maacke | Mechanical design (CAD, printability, assembly) |
-| Claas ([@ClaasDaneke](https://github.com/ClaasDaneke)) | Firmware – TODO (Claas): describe your tasks |
+| Claas ([@ClaasDaneke](https://github.com/ClaasDaneke)) | Firmware (Software development, UI-Design)  |
 | Henry ([@Henry-2828](https://github.com/Henry-2828)) | TODO (Henry): describe your tasks |
 | Santiago ([@SantiagoKempff](https://github.com/SantiagoKempff)) | TODO (Santiago): describe your tasks |
 
