@@ -76,7 +76,7 @@ LICENSES/      full licence texts
 1. Buy the parts in [Docs/BOM.md](Docs/BOM.md).
 2. Print the five parts with the settings in [Docs/printing.md](Docs/printing.md) – or open the ready plate `Printfiles/3MF/Dermatoskop_print_plate_220x220.3mf`.
 3. Assemble and wire following [Docs/assembly.md](Docs/assembly.md).
-4. Flash the firmware (see *Firmware* below).
+4. Flash the firmware [Docs/Firmware.md](Docs/Firmware.md).
 
 Your battery, camera or LED is slightly different? Enter your measured dimensions in the Fusion script
 described in [Docs/customizing.md](Docs/customizing.md) and export new print files.
@@ -89,10 +89,6 @@ The script cannot be stored inside the `.f3d` file, so model and script come as 
 Peer review (blind test of the assembly guide) on 2026-12-08.
 
 **TODO:** results and changes derived from the test.
-
-## Firmware
-
-The firmware is developed by Claas ([@ClaasDaneke](https://github.com/ClaasDaneke)). **TODO (Claas):** link to the firmware folder.
 
 ## Team and responsibilities
 
