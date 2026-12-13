@@ -20,4 +20,4 @@ Open points of prototype v5 and ideas for the next version. Points 3–5 come fr
 | Problem | Solution in v5 |
 |---|---|
 | The LED was not held firmly by the crush ribs in its bore | Three snap fingers now hook over the LED collar |
-| The locking bar was slightly too short to hold the XIAO reliably | Bar lengthened at the +Y end, groove in the side wall deepened accordingly |
+| The locking bar was slightly too short to hold the XIAO reliably | Bar lengthened symmetrically at both ends (1.5 mm each), both grooves deepened and the side walls thickened; it now engages 2.5 mm on each side |
