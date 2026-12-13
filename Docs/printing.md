@@ -6,7 +6,7 @@ All parts are designed for FDM printing with **as few support structures as poss
 
 All five parts in their print orientation on a 220 × 220 mm bed
 (e.g. Prusa MK3/MK4, Bambu A1/P1, Ender 3). The ready-made plate is included as
-**`Printfiles/3MF/Dermatoskop_print_plate_220x220.3mf`** and opens directly in the
+**`Printfiles/3MF/Dermatoscope_print_plate_220x220.3mf`** and opens directly in the
 slicer (PrusaSlicer, Bambu Studio, Cura, OrcaSlicer).
 
 All parts are PETG, so the whole plate prints in one run. If you want the light tube and
