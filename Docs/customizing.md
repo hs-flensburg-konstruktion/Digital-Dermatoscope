@@ -66,10 +66,3 @@ Fixed values from the tested model (not adjustable in the dialog):
 - Tested in Fusion on 2026-12-09 (every limit on its own and 70 random valid combinations) and on 2026-12-11
   (LED snap hooks, 48 corner combinations); all rebuilt without errors.
 
-## Why a script and not Fusion configurations?
-
-Fusion *Configurations* store a table of fixed variants (for example "v5" and "camera centred") and are a good way
-to ship a few predefined versions. The script is meant for **measured, arbitrary values**: it derives dependent sizes
-(bores, rib heights, snap-hook overlap), checks combination rules and resets the model if a rebuild fails, which a
-configuration table does not do. Both can be combined: predefined variants as configurations, individual fits via
-the script.
