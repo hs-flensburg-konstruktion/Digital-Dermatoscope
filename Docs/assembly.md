@@ -78,6 +78,11 @@ Check the polarity of the socket against the battery plug **before** plugging in
 the pin assignment of JST-PH batteries is not standardised.
 
 ## Step 4 – XIAO with camera
+> **Caution:** the camera flex cable (24-pin FPC between the camera module and the expansion board) is very
+> sensitive. Do not bend it sharply, fold it or pull on it while unplugging the board and placing the camera;
+> hold the camera module and the boards by their edges. A damaged cable means no image
+> (see [known issues](known-issues.md), #8).
+
 1. **Unplug the Sense expansion board (with the camera attached) from the XIAO** (board-to-board
    connector). Leave the camera plugged into the expansion board.
 2. Place the expansion board from above into the optics plate so that the camera sits in its pocket.
