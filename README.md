@@ -86,9 +86,14 @@ The script cannot be stored inside the `.f3d` file, so model and script come as 
 
 ## User test
 
-Peer review (blind test of the assembly guide) on 2026-12-08.
+A person without any prior knowledge of the device assembled it using only the [assembly guide](Docs/assembly.md)
+and then held it as she would use it. The assembly guide was also peer-reviewed in a blind test on 2026-12-08.
 
-**TODO:** results and changes derived from the test.
+| Observation | What it means | Consequence |
+|---|---|---|
+| The push button needed a little extra explanation during assembly. | Space inside the handle housing is tight; fitting the rubber ring and nut from the inside is the most fiddly step. | Step 2 of the assembly guide explains this in more detail (rubber ring onto the switch beforehand, pull the switch slightly forward to gain room). For v2.0: more room around the switch. |
+| She intuitively held the device by the light tube instead of the handle housing. | The intended ergonomics (grip in the waisted handle, battery weight in the hand) are not self-explanatory. | For v2.0: make the grip zone more obvious, e.g. a pronounced thumb rest or grip texture on the handle and a smooth, clearly separated light tube. |
+| The push button gets slightly in the way when holding the handle housing. | The fingers rest on the switch, so it can be pressed by accident. | For v2.0: recess the switch or move it to the rear end of the handle. |
 
 ## Team and responsibilities
 
