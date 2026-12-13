@@ -21,7 +21,7 @@ The system creates its own Wi-Fi network. Once connected, the camera can be oper
 ## 2. Download the Project Files
 
 1. Open the GitHub repository.
-2. Click [Firmware](Firmware).
+2. Open the [Firmware](../Firmware) folder.
 3. Select Download ZIP (recommended V4).
 4. Extract the downloaded ZIP file to your computer.
 
@@ -34,7 +34,7 @@ Important: Both files must be located in the same folder. The index_html.h file 
 
 Next, open the file:
 
-Dermatoscope_Camera.ino
+Firmware_V4.ino
 
 ## 3. Install the Arduino IDE
 
@@ -66,14 +66,15 @@ Next, check the board settings.
 
 Recommended Settings
 
-Setting	Value
-Board	XIAO_ESP32S3
-USB CDC On Boot	Enabled
-CPU Frequency	240 MHz
-Flash Size	8 MB
-PSRAM	OPI PSRAM
-Upload Speed	921600 or 460800 if problems occur
-Port	COM port of the XIAO (Windows) or corresponding USB port
+| Setting | Value |
+|---|---|
+| Board | XIAO_ESP32S3 |
+| USB CDC On Boot | Enabled |
+| CPU Frequency | 240 MHz |
+| Flash Size | 8 MB |
+| PSRAM | OPI PSRAM |
+| Upload Speed | 921600 or 460800 if problems occur |
+| Port | COM port of the XIAO (Windows) or corresponding USB port |
 
 Especially important: PSRAM
 
@@ -153,10 +154,12 @@ After startup, the ESP32 creates its own Wi-Fi network.
 
 The login details are:
 
-Wi-Fi name (SSID)	Dermatoscope
-Password	Password1234
-IP address	192.168.4.1
-Web address	http://192.168.4.1
+| Setting | Value |
+|---|---|
+| Wi-Fi name (SSID) | Dermatoscope |
+| Password | Password1234 |
+| IP address | 192.168.4.1 |
+| Web address | http://192.168.4.1 |
 
 To connect:
 
@@ -176,14 +179,16 @@ Note: The Wi-Fi network is created directly by the ESP32. An internet connection
 
 The camera is initialized with the following settings:
 
-Camera sensor	OV3660
-Image format	JPEG
-Image resolution	UXGA (1600 × 1200 pixels)
-JPEG quality	8
-Frame buffer	1
-Frame buffer memory	PSRAM
-Video format	MJPEG in AVI
-Video target frame rate	8 FPS
+| Setting | Value |
+|---|---|
+| Camera sensor | OV3660 |
+| Image format | JPEG |
+| Image resolution | UXGA (1600 × 1200 pixels) |
+| JPEG quality | 8 |
+| Frame buffer | 1 |
+| Frame buffer memory | PSRAM |
+| Video format | MJPEG in AVI |
+| Video target frame rate | 8 FPS |
 
 JPEG quality is controlled through the jpeg_quality parameter. With this setting, a lower numerical value generally means higher JPEG quality and a larger file size.
 
@@ -194,7 +199,7 @@ Actual image quality also depends on lighting, focus, the camera sensor, and rec
 
 The Wi-Fi credentials can be changed in the source code.
 
-At the beginning of the Dermatoscope_Camera.ino file, look for:
+At the beginning of the Firmware_V4.ino file, look for:
 
 const char* ssid = "Dermatoscope";
 const char* password = "Password1234";
