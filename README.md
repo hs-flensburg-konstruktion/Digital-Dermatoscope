@@ -66,7 +66,7 @@ Docs/
   known-issues.md      open points and ideas for v2.0
   customizing.md       adapt the CAD to your battery, camera and LED
 Images/        renders, photos, design evolution
-Firmware/      camera firmware for the XIAO (maintained by Claas, TODO)
+Firmware/      camera firmware for the XIAO (maintained by Claas, see Docs/Firmware.md)
 LICENSE        licence overview
 LICENSES/      full licence texts
 ```
