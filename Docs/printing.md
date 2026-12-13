@@ -21,12 +21,28 @@ parts in the slicer each time.
 | Layer height | 0.2 mm (0.16 mm for optics plate and LED aperture) |
 | Perimeters / walls | 3 |
 | Top / bottom | 4 / 4 layers |
-| Infill | 30 % gyroid (all parts) |
+| Infill | 30 % (all parts; grid or gyroid) |
 | Supports | only in the switch bore of the handle housing (horizontal Ø12.2 mm hole), none for the other parts |
 | Brim | 5 mm for the handle housing (tall, small footprint), none for the others |
 | Elephant-foot compensation | 0.15 mm (keeps press fits and the bayonet at nominal size) |
 
-TODO (Mats): replace with the settings actually used (printer, slicer, temperatures).
+### Tested slicer profile (Bambu Studio)
+
+The plate was sliced in Bambu Studio for a **Bambu Lab H2S** with these settings. The ready-to-print project
+including all settings is **`Printfiles/3MF/Dermatoscope_BambuStudio_H2S_PETG.3mf`**.
+
+| Setting | Value |
+|---|---|
+| Printer / plate | Bambu Lab H2S, 0.4 mm nozzle, Textured PEI plate |
+| Filament | Bambu PETG Basic preset (temperatures, cooling and speeds unchanged) |
+| Process | "0.20mm Standard @BBL H2S" as base |
+| Layer height | 0.20 mm; 0.16 mm per object for the optics plate and LED aperture |
+| Walls | 3 |
+| Top / bottom | 4 / 4 layers |
+| Infill | 30 %, grid |
+| Supports | on, tree (auto), threshold angle 30°, not limited to the build plate |
+| Brim | handle housing: outer brim 5 mm; other parts: auto |
+| Result | ≈ 78 g filament (≈ 2.4 g of it support), ≈ 26 m, ≈ 3 h 40 min for the whole plate |
 
 ## Material
 
