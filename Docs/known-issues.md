@@ -1,7 +1,7 @@
 # Known Issues and Ideas for v2.0
 
 Open points of prototype v5 and ideas for the next version. Points 3–5 come from the
-[user test](../README.md#user-test).
+[user test](../README.md#user-test), points 8 and 9 from testing the assembled prototype.
 
 | No. | Issue | Impact | Idea for v2.0 |
 |---|---|---|---|
@@ -12,6 +12,8 @@ Open points of prototype v5 and ideas for the next version. Points 3–5 come fr
 | 5 | The push button gets in the way when holding the handle housing | The switch can be pressed by accident | Recess the switch or move it to the rear end of the handle |
 | 6 | Heat build-up of the XIAO in the closed housing | Possible softening, camera drift | Ventilation slots, temperature test |
 | 7 | No skin-contact cap or disposable cover | Hygiene between patients | Clip-on transparent contact disc as optional accessory |
+| 8 | The camera flex cable (24-pin FPC between camera module and XIAO Sense board) is very sensitive | It can crack or come loose if it is bent sharply or pulled while the camera is placed in its pocket; the camera then stops working | Handle the cable with care during assembly (no sharp bends, do not pull on it). For v2.0: guide the cable in a defined channel with a generous bend radius |
+| 9 | Illumination with a single LED is not uniform | In the last test the image was not evenly lit: brighter on the LED side, darker on the opposite side | Several LEDs arranged in a ring around the camera, or a diffuser in front of the LED |
 
 ## Solved during development
 
