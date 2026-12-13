@@ -20,7 +20,8 @@ Files:
    is not listed, click **+ → Add script from folder** and choose the `Dermatoscope_customizer` folder.
 3. Run the script. The dialog asks only for **measured dimensions** and shows the current values; change only what you have measured.
 4. **Apply.** The model rebuilds in 1–2 s. Optionally tick the export boxes to get one STEP per part plus the
-   assembly (`00_Assembly.step`) and/or one STL per part (default folder: `Desktop/Dermatoscope_Export_<document>_<date>`).
+   assembly (`00_Assembly.step`) and/or one STL per part (default folder: `Desktop/Dermatoscope_Export_<document>_<date>`; type another path or click **Browse...** to pick
+   any folder or drive).
 
 The document is **not saved** by the script. Undo with Cmd/Ctrl+Z (one step) or close without saving.
 
