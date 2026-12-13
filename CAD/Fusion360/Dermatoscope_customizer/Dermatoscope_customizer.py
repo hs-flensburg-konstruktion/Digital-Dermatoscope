@@ -361,6 +361,9 @@ class CreatedHandler(adsk.core.CommandCreatedEventHandler):
             ge.children.addBoolValueInput('exp_step', 'STEP per part + assembly', True, '', False)
             ge.children.addBoolValueInput('exp_stl', 'STL per part', True, '', False)
             ge.children.addStringValueInput('exp_dir', 'Folder', default_folder(app.activeDocument.name))
+            br = ge.children.addBoolValueInput('exp_browse', 'Choose folder', False, '', False)
+            br.text = 'Browse...'
+            br.tooltip = 'Choose the export folder in the Finder / Explorer dialog'
             update_info(inputs, design)
             for h, ev in ((ChangedHandler(), cmd.inputChanged), (ExecuteHandler(), cmd.execute),
                           (ValidateHandler(), cmd.validateInputs), (DestroyHandler(), cmd.destroy)):
@@ -370,9 +373,25 @@ class CreatedHandler(adsk.core.CommandCreatedEventHandler):
             ui.messageBox('Error:\n' + traceback.format_exc())
 
 
+def browse_folder(inputs):
+    box = adsk.core.StringValueCommandInput.cast(inputs.itemById('exp_dir'))
+    dlg = ui.createFolderDialog()
+    dlg.title = 'Choose export folder'
+    start = os.path.expanduser(box.value) if box else ''
+    while start and not os.path.isdir(start):
+        parent = os.path.dirname(start)
+        start = '' if parent == start else parent
+    dlg.initialDirectory = start or os.path.expanduser('~')
+    if dlg.showDialog() == adsk.core.DialogResults.DialogOK and box:
+        box.value = dlg.folder
+
+
 class ChangedHandler(adsk.core.InputChangedEventHandler):
     def notify(self, args):
         try:
+            if args.input.id == 'exp_browse':
+                browse_folder(args.inputs)
+                return
             update_info(args.inputs, adsk.fusion.Design.cast(app.activeProduct))
         except Exception:
             pass
