@@ -1,6 +1,6 @@
 # Assembly Guide
 
-Time: approx. 30 min (plus soldering). No glue, no screws: every connection can be undone
+Time: approx. 30 min including. No glue, no screws: every connection can be undone
 for repair or recycling.
 
 > Photos show the printed v5 prototype.
