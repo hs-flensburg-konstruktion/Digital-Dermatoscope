@@ -54,8 +54,8 @@ Overall length approx. 173 mm, max. diameter 43.2 mm.
 CAD/
   legacy/      earlier design states (v0 as STL, v2 as STEP)
   Fusion360/   native, fully editable source (Autodesk Fusion archive .f3d)
-               + Dermatoskop_anpassen/ script to adapt the model to your parts
-               + Dermatoskop_v5_customizable.zip (model + script in one download)
+               + Dermatoscope_customizer/ script to adapt the model to your parts
+               + Dermatoscope_v5_customizable.zip (model + script in one download)
   STEP/        neutral exchange format, one file per part + assembly
 Printfiles/
   STL/         ready-to-slice meshes (mm)
@@ -76,15 +76,15 @@ LICENSES/      full licence texts
 ## Quick start
 
 1. Buy the parts in [Docs/BOM.md](Docs/BOM.md).
-2. Print the five parts with the settings in [Docs/printing.md](Docs/printing.md) – or open the ready plate `Printfiles/3MF/Dermatoskop_print_plate_220x220.3mf`.
+2. Print the five parts with the settings in [Docs/printing.md](Docs/printing.md) – or open the ready plate `Printfiles/3MF/Dermatoscope_print_plate_220x220.3mf`.
 3. Assemble and wire following [Docs/assembly.md](Docs/assembly.md).
 4. Flash the firmware [Docs/Firmware.md](Docs/Firmware.md).
 
 Your battery, camera or LED is slightly different? Enter your measured dimensions in the Fusion script
 described in [Docs/customizing.md](Docs/customizing.md) and export new print files.
 The script cannot be stored inside the `.f3d` file, so model and script come as one download:
-[**Download Dermatoskop_v5_customizable.zip**](CAD/Fusion360/Dermatoskop_v5_customizable.zip?raw=true)
-(unzip, open the `.f3d`, then add the `Dermatoskop_anpassen` folder via Shift+S → **+ → Add script from folder**).
+[**Download Dermatoscope_v5_customizable.zip**](CAD/Fusion360/Dermatoscope_v5_customizable.zip?raw=true)
+(unzip, open the `.f3d`, then add the `Dermatoscope_customizer` folder via Shift+S → **+ → Add script from folder**).
 
 ## Design evolution
 
