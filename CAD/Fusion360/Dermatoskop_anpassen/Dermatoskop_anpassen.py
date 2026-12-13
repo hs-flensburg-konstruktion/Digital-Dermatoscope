@@ -61,7 +61,7 @@ LIMITS = {
     'Kamera_X': (-1.0, 1.0), 'Federzunge_Ueberstand': (0.2, 0.65),
     'LED_D': (4.7, 5.3), 'LED_Bohrung_Spiel': (0.1, 0.4),
     'LED_Kragen_D': (5.5, 6.0), 'LED_Kragen_H': (0.6, 1.6), 'LED_Rast_Uebergriff': (0.1, 0.4),
-    'XIAO_L': (20.5, 21.5), 'XIAO_B': (17.5, 18.2), 'XIAO_Platine_Dicke': (1.0, 1.6),
+    'XIAO_L': (20.5, 21.5), 'XIAO_B': (17.5, 18.0), 'XIAO_Platine_Dicke': (1.0, 1.6),
     'Tubus_Laenge': (40.0, 60.0),
 }
 # Bereiche fuer kombinierte Groessen (mm)
