@@ -15,7 +15,7 @@ The real v5 print weighed 70 g in total,
 | 05 | Handle housing | 1 | PETG, white | 46.4 cm³ | ≈ 56 g | `CAD/STEP/05_Handle_Housing.step`, `Printfiles/STL/05_Handle_Housing.stl` |
 | 06 | LED aperture | 1 | PETG, black | 0.05 cm³ | ≈ 0.1 g | `CAD/STEP/06_LED_Aperture.step`, `Printfiles/STL/06_LED_Aperture.stl` |
 
-All parts together as one print plate: `Printfiles/3MF/Dermatoskop_print_plate_220x220.3mf`.
+All parts together as one print plate: `Printfiles/3MF/Dermatoscope_print_plate_220x220.3mf`.
 
 ## Purchased parts
 
