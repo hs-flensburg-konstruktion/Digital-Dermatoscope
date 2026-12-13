@@ -2,25 +2,25 @@
 
 Batteries and camera modules differ slightly between suppliers, and every printer prints holes a little
 smaller or larger. The Fusion model is therefore fully parametric, and a small Fusion script,
-**Dermatoskop_anpassen** ("adapt dermatoscope"), lets you enter your measured dimensions in a dialog. The
+**Dermatoscope_customizer**, lets you enter your measured dimensions in a dialog. The
 script works out all dependent sizes, rebuilds the model and can export new STEP and STL files.
 
 Files:
 
 | File | Purpose |
 |---|---|
-| [`CAD/Fusion360/Dermatoskop_v5_customizable.f3d`](../CAD/Fusion360/Dermatoskop_v5_customizable.f3d?raw=true) | Parametric v5 model (camera on the device axis, `Kamera_X` = 0) to open with the script |
-| [`CAD/Fusion360/Dermatoskop_anpassen/`](../CAD/Fusion360/Dermatoskop_anpassen) | The Fusion script (`.py` + `.manifest`); keep both files in this folder |
-| [`CAD/Fusion360/Dermatoskop_v5_customizable.zip`](../CAD/Fusion360/Dermatoskop_v5_customizable.zip?raw=true) | **Click to download.** Both of the above in one download (plus `HOW_TO_USE.txt`). Fusion cannot store a script inside an `.f3d`, so download this ZIP and unzip it |
+| [`CAD/Fusion360/Dermatoscope_v5_customizable.f3d`](../CAD/Fusion360/Dermatoscope_v5_customizable.f3d?raw=true) | Parametric v5 model (camera on the device axis, `Kamera_X` = 0) to open with the script |
+| [`CAD/Fusion360/Dermatoscope_customizer/`](../CAD/Fusion360/Dermatoscope_customizer) | The Fusion script (`.py` + `.manifest`); keep both files in this folder |
+| [`CAD/Fusion360/Dermatoscope_v5_customizable.zip`](../CAD/Fusion360/Dermatoscope_v5_customizable.zip?raw=true) | **Click to download.** Both of the above in one download (plus `HOW_TO_USE.txt`). Fusion cannot store a script inside an `.f3d`, so download this ZIP and unzip it |
 
 ## How to use it
 
-1. Open `Dermatoskop_v5_customizable.f3d` in Autodesk Fusion.
-2. **Utilities → Add-Ins → Scripts and Add-Ins** (Shift+S), filter *Scripts*. If *Dermatoskop_anpassen*
-   is not listed, click **+ → Add script from folder** and choose the `Dermatoskop_anpassen` folder.
+1. Open `Dermatoscope_v5_customizable.f3d` in Autodesk Fusion.
+2. **Utilities → Add-Ins → Scripts and Add-Ins** (Shift+S), filter *Scripts*. If *Dermatoscope_customizer*
+   is not listed, click **+ → Add script from folder** and choose the `Dermatoscope_customizer` folder.
 3. Run the script. The dialog asks only for **measured dimensions** and shows the current values; change only what you have measured.
 4. **Apply.** The model rebuilds in 1–2 s. Optionally tick the export boxes to get one STEP per part plus the
-   assembly (`00_Assembly.step`) and/or one STL per part (default folder: `Desktop/Dermatoskop_Export_<document>_<date>`).
+   assembly (`00_Assembly.step`) and/or one STL per part (default folder: `Desktop/Dermatoscope_Export_<document>_<date>`).
 
 The document is **not saved** by the script. Undo with Cmd/Ctrl+Z (one step) or close without saving.
 
