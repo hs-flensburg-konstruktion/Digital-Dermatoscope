@@ -9,8 +9,8 @@ FILE_DESCRIPTION(
 /* implementation_level */ '2;1');
 
 FILE_NAME(
-/* name */ '3_Optikplatte.step',
-/* time_stamp */ '2026-12-13T10:21:55+01:00',
+/* name */ '03_Optics_Plate.step',
+/* time_stamp */ '2026-12-13T13:27:38+01:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -3794,17 +3794,17 @@ SOLID_ANGLE_UNIT()
 #3652=PRODUCT_DEFINITION_SHAPE('',$,#3655);
 #3653=SHAPE_REPRESENTATION('',(#2239),#3645);
 #3654=PRODUCT_DEFINITION_CONTEXT('part definition',#3659,'design');
-#3655=PRODUCT_DEFINITION('2026-12-13-10-21-55-416','3 Optikplatte',#3656,
+#3655=PRODUCT_DEFINITION('2026-12-13-13-27-38-667','03_Optics_Plate',#3656,
 #3654);
 #3656=PRODUCT_DEFINITION_FORMATION('',$,#3661);
-#3657=PRODUCT_RELATED_PRODUCT_CATEGORY('3 Optikplatte','3 Optikplatte',
-(#3661));
+#3657=PRODUCT_RELATED_PRODUCT_CATEGORY('03_Optics_Plate',
+'03_Optics_Plate',(#3661));
 #3658=APPLICATION_PROTOCOL_DEFINITION('international standard',
 'automotive_design',2009,#3659);
 #3659=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #3660=PRODUCT_CONTEXT('part definition',#3659,'mechanical');
-#3661=PRODUCT('2026-12-13-10-21-55-416','3 Optikplatte',$,(#3660));
+#3661=PRODUCT('2026-12-13-13-27-38-667','03_Optics_Plate',$,(#3660));
 #3662=PRESENTATION_STYLE_ASSIGNMENT((#3663));
 #3663=SURFACE_STYLE_USAGE(.BOTH.,#3664);
 #3664=SURFACE_SIDE_STYLE('',(#3665));

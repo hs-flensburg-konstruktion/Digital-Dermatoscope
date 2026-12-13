@@ -1,5 +1,6 @@
-# Dermatoskop anpassen - Fusion-Skript
-# Eingabedialog fuer die wichtigsten Masse (Akku, Kamera, LED, Platine, Tubus).
+# Dermatoskop anpassen - Fusion script (customize the dermatoscope)
+# Input dialog for the measured dimensions (battery, camera, board, light tube). Dialog texts in English.
+# LED dimensions are fixed as in the model (LED_D, LED_Kragen_D, LED_Kragen_H).
 # Setzt die Benutzerparameter des aktiven parametrischen Modells (Dermatoskop v5 und Varianten),
 # berechnet abgeleitete Groessen (Bohrungen, Akku-Klemmrippen mit Druckzugabe, LED-Rasthaken), baut neu auf
 # und exportiert auf Wunsch STEP/STL je Druckteil.
@@ -14,27 +15,22 @@ handlers = []
 
 # (id, Parameter oder None fuer reine Rechengroesse, Beschriftung, Tooltip)
 GROUPS = [
-    ('Akku (18650)', [
-        ('Akku_D', 'Akku_D', 'Akku-Durchmesser', 'Mit Messschieber gemessen, inkl. Folie.'),
-        ('Akku_L', 'Akku_L', 'Akku-Laenge', 'Schachtboden wandert mit, Griff wird entsprechend laenger.'),
-        ('Akku_Wulst_L', 'Akku_Wulst_L', 'Freistich Akkukabel (Laenge)', 'Ab Schachtanfang ohne Huelse und ohne Klemmrippen, damit die seitlich austretenden Akkukabel Platz haben. Die Klemmrippen beginnen erst danach.'),
+    ('Battery (18650)', [
+        ('Akku_D', 'Akku_D', 'Battery diameter', 'Measured with calipers, including the wrap.'),
+        ('Akku_L', 'Akku_L', 'Battery length', 'The battery bay floor moves with it; the handle gets longer or shorter accordingly.'),
+        ('Akku_Wulst_L', 'Akku_Wulst_L', 'Cable relief length', 'From the start of the battery bay there is no sleeve and no clamping ribs over this length, so the battery wires that exit at the side have room. The clamping ribs start after it.'),
     ]),
-    ('Kamera', [
-        ('Kamera_Modul', 'Kamera_Modul', 'Kameramodul Kantenlaenge', 'Gemessene Kante der quadratischen Platine.'),
-        ('Kamera_Bohrung_D', 'Kamera_Bohrung_D', 'Objektivbohrung', 'Durchmesser der Bohrung fuer das Objektiv.'),
+    ('Camera', [
+        ('Kamera_Modul', 'Kamera_Modul', 'Camera module edge length', 'Measured edge of the square camera board.'),
+        ('Kamera_Bohrung_D', 'Kamera_Bohrung_D', 'Lens hole diameter', 'Diameter of the hole for the lens.'),
     ]),
-    ('LED (5 mm)', [
-        ('LED_D', 'LED_D', 'LED-Koerper Durchmesser', 'Gemessen knapp unter dem Kragen.'),
-        ('LED_Kragen_D', 'LED_Kragen_D', 'Kragen-Durchmesser', 'Gemessen am Kragen (Rand am Beinchen-Ende).'),
-        ('LED_Kragen_H', 'LED_Kragen_H', 'Kragen-Hoehe', 'Dicke des Kragens.'),
+    ('XIAO board', [
+        ('XIAO_L', 'XIAO_L', 'Board length', ''),
+        ('XIAO_B', 'XIAO_B', 'Board width', 'The side walls move with it.'),
+        ('XIAO_Platine_Dicke', 'XIAO_Platine_Dicke', 'Board thickness', 'The locking bar moves with it.'),
     ]),
-    ('Platine XIAO', [
-        ('XIAO_L', 'XIAO_L', 'Platinenlaenge', ''),
-        ('XIAO_B', 'XIAO_B', 'Platinenbreite', 'Wangen wandern mit.'),
-        ('XIAO_Platine_Dicke', 'XIAO_Platine_Dicke', 'Platinendicke', 'Riegel wandert mit.'),
-    ]),
-    ('Tubus', [
-        ('Tubus_Laenge', 'Tubus_Laenge', 'Tubuslaenge', 'Von Stutzen-Oberkante bis Hautseite; Lichtfallen-Anzahl passt sich an.'),
+    ('Light tube', [
+        ('Tubus_Laenge', 'Tubus_Laenge', 'Light tube length', 'From the top of the spigot to the skin side; the number of light traps adapts.'),
     ]),
 ]
 
@@ -66,20 +62,20 @@ LIMITS = {
 }
 # Bereiche fuer kombinierte Groessen (mm)
 COMBO = {
-    'Akkubohrung': (18.0, 21.0), 'Rippenhoehe': (0.1, 0.9), 'Kameratasche': (8.25, 9.1),
-    'Vorspannung': (0.05, 0.4), 'LED-Bohrung': (5.0, 5.6), 'LED-Kragenauflage': (0.3, 1.0), 'LED-Rastnase innen': (5.0, 5.8),
+    'Battery bore': (18.0, 21.0), 'Rib height': (0.1, 0.9), 'Camera pocket': (8.25, 9.1),
+    'Spring preload': (0.05, 0.4), 'LED hole': (5.0, 5.6), 'LED collar seat': (0.3, 1.0), 'LED snap hook inner': (5.0, 5.8),
 }
 WULST_ZUGABE = 0.05  # Wulst-Freiraum schneidet die Akkuhuelse komplett weg (+0,05 mm)
 
 
 def fmt(x):
-    return ('%.2f' % x).rstrip('0').rstrip('.').replace('.', ',')
+    return ('%.2f' % x).rstrip('0').rstrip('.')
 
 
 def check_combo(name, val, err):
     lo, hi = COMBO[name]
     if val < lo - 1e-6 or val > hi + 1e-6:
-        err.append('%s %s mm ausserhalb %s bis %s mm' % (name, fmt(val), fmt(lo), fmt(hi)))
+        err.append('%s %s mm is outside %s to %s mm' % (name, fmt(val), fmt(lo), fmt(hi)))
 
 
 def mm(p):
@@ -107,14 +103,14 @@ def derive(v, design=None):
         v[k] = val
     for k in FIXED_PARAMS:
         params[k] = FIXED[k]
-    info.append('Spiele und Vorspannungen wie im erprobten Modell (nicht einstellbar)')
+    info.append('Clearances and preloads as in the tested model (not adjustable)')
     if 'LED_D' in v and 'LED_Kragen_D' in v:
         # gleiche Rastnase wie im Modell; nur falls der Kragen sehr schmal ist, wird der Uebergriff begrenzt
         ueb = min(FIXED['LED_Rast_Uebergriff'], (v['LED_Kragen_D'] - v['LED_D'] - FIXED['LED_Bohrung_Spiel']) / 2)
         v['LED_Rast_Uebergriff'] = ueb
         params['LED_Rast_Uebergriff'] = ueb
         if ueb < 0.1 - 1e-6:
-            err.append('LED-Kragen zu schmal fuer die Rastnase (Kragen-Durchmesser mindestens LED-Koerper + 0,5 mm)')
+            err.append('LED collar too narrow for the snap hook (collar diameter at least LED body + 0.5 mm)')
     for _, items in GROUPS:
         for iid, pname, label, _ in items:
             if pname and iid in v:
@@ -122,51 +118,51 @@ def derive(v, design=None):
             if iid in v and iid in LIMITS:
                 lo, hi = LIMITS[iid]
                 if v[iid] < lo - 1e-6 or v[iid] > hi + 1e-6:
-                    err.append('%s %s mm ausserhalb %s bis %s mm' % (label, fmt(v[iid]), fmt(lo), fmt(hi)))
+                    err.append('%s %s mm is outside %s to %s mm' % (label, fmt(v[iid]), fmt(lo), fmt(hi)))
     if 'Akku_D' in v and 'Akku_Spiel_R' in v and 'Klemm_Zugabe' in v:
         bohrung = v['Akku_D'] + 2 * v['Akku_Spiel_R']
         klemm = v['Akku_D'] + v['Klemm_Zugabe']
         ueb = (bohrung - klemm) / 2
         params['Federrippe_Ueberstand'] = ueb
-        info.append('Akkubohrung %.2f mm, Rippen-Klemmdurchmesser %.2f mm (Rippen %.2f mm hoch)' % (bohrung, klemm, ueb))
-        check_combo('Akkubohrung', bohrung, err)
-        check_combo('Rippenhoehe', ueb, err)
+        info.append('Battery bore %.2f mm, rib clamping diameter %.2f mm (ribs %.2f mm high)' % (bohrung, klemm, ueb))
+        check_combo('Battery bore', bohrung, err)
+        check_combo('Rib height', ueb, err)
         huelse = 1.85
         if design and design.userParameters.itemByName('Akkuhuelse_Wand'):
             huelse = mm(design.userParameters.itemByName('Akkuhuelse_Wand'))
         params['Akku_Wulst_R'] = bohrung / 2 + huelse + WULST_ZUGABE
-        info.append('Freistich Akkukabel Radius %.2f mm (Huelse und Klemmrippen dort entfernt)' % params['Akku_Wulst_R'])
+        info.append('Cable relief radius %.2f mm (sleeve and clamping ribs removed there)' % params['Akku_Wulst_R'])
     if 'Kamera_Modul' in v and 'Kamera_Spiel' in v:
-        info.append('Kameratasche %.2f mm' % (v['Kamera_Modul'] + 2 * v['Kamera_Spiel']))
-        check_combo('Kameratasche', v['Kamera_Modul'] + 2 * v['Kamera_Spiel'], err)
+        info.append('Camera pocket %.2f mm' % (v['Kamera_Modul'] + 2 * v['Kamera_Spiel']))
+        check_combo('Camera pocket', v['Kamera_Modul'] + 2 * v['Kamera_Spiel'], err)
         anschlag = None
         if design and design.userParameters.itemByName('Kamera_Anschlag'):
             anschlag = mm(design.userParameters.itemByName('Kamera_Anschlag'))
         if anschlag is not None and 'Federzunge_Ueberstand' in v:
             vs = v['Federzunge_Ueberstand'] + anschlag - 2 * v['Kamera_Spiel']
-            info.append('Federzungen-Vorspannung %.2f mm' % vs)
-            check_combo('Vorspannung', vs, err)
+            info.append('Spring tongue preload %.2f mm' % vs)
+            check_combo('Spring preload', vs, err)
         if anschlag is not None and 'Federzunge_Ueberstand' in v and 'Kamera_X' in v and 'Kamera_Bohrung_D' in v:
             T = v['Kamera_Modul'] + 2 * v['Kamera_Spiel']
             r = v['Kamera_Bohrung_D'] / 2
             zunge = v['Kamera_X'] - T / 2 + v['Federzunge_Ueberstand']   # Spitze Federzunge (-X)
             stopp = v['Kamera_X'] + T / 2 - anschlag                      # Anschlag (+X)
             if zunge > -r - 0.02:
-                err.append('Objektivbohrung zu gross fuer dieses Kameramodul (Federzunge ragt hinein)')
+                err.append('Lens hole too large for this camera module (spring tongue reaches into it)')
             if stopp < r + 0.02:
-                err.append('Objektivbohrung zu gross fuer dieses Kameramodul (Anschlag ragt hinein)')
+                err.append('Lens hole too large for this camera module (end stop reaches into it)')
     if 'LED_D' in v:
         if 'LED_Bohrung_Spiel' in v:
-            info.append('LED-Bohrung %.2f mm' % (v['LED_D'] + v['LED_Bohrung_Spiel']))
-            check_combo('LED-Bohrung', v['LED_D'] + v['LED_Bohrung_Spiel'], err)
+            info.append('LED hole %.2f mm' % (v['LED_D'] + v['LED_Bohrung_Spiel']))
+            check_combo('LED hole', v['LED_D'] + v['LED_Bohrung_Spiel'], err)
         if all(k in v for k in ('LED_Bohrung_Spiel', 'LED_Kragen_D', 'LED_Rast_Uebergriff')):
             bohr = v['LED_D'] + v['LED_Bohrung_Spiel']
             nase = v['LED_Kragen_D'] - 2 * v['LED_Rast_Uebergriff']
-            info.append('LED-Kragen liegt %.2f mm je Seite auf, Rastnase innen %.2f mm' % ((v['LED_Kragen_D'] - bohr) / 2, nase))
-            check_combo('LED-Kragenauflage', v['LED_Kragen_D'] - bohr, err)
-            check_combo('LED-Rastnase innen', nase, err)
+            info.append('LED collar rests %.2f mm per side, snap hook inner diameter %.2f mm' % ((v['LED_Kragen_D'] - bohr) / 2, nase))
+            check_combo('LED collar seat', v['LED_Kragen_D'] - bohr, err)
+            check_combo('LED snap hook inner', nase, err)
             if nase < bohr - 1e-6:
-                err.append('Rastnase ragt in die LED-Bohrung: Kragen-Durchmesser - 2 x Uebergriff muss mindestens LED_D + Bohrungsspiel sein')
+                err.append('Snap hook reaches into the LED hole: collar diameter - 2 x overlap must be at least LED_D + hole clearance')
     return params, info, err
 
 
@@ -186,7 +182,7 @@ def health(design):
     return bad
 
 
-PARTS_SKIP = ('Referenz',)
+PARTS_SKIP = ('Referenz', 'Reference')
 
 
 def snapshot(design):
@@ -215,13 +211,13 @@ def compare(before, after, tubus_changed):
     probs = []
     for n, cnt in after['nb'].items():
         if cnt != 1:
-            probs.append('%s besteht aus %d Koerpern' % (n, cnt))
+            probs.append('%s consists of %d bodies' % (n, cnt))
     for n, f in after['fc'].items():
-        if n in before['fc'] and f != before['fc'][n] and not ('Lichttubus' in n and tubus_changed):
-            probs.append('%s: Form hat sich grundlegend veraendert (%d statt %d Flaechen)' % (n, f, before['fc'][n]))
+        if n in before['fc'] and f != before['fc'][n] and not (('Lichttubus' in n or 'Light_Tube' in n) and tubus_changed):
+            probs.append('%s: shape changed fundamentally (%d instead of %d faces)' % (n, f, before['fc'][n]))
     for k, v in after['inter'].items():
         if v > before['inter'].get(k, 0.0) + 0.05:
-            probs.append('Teile ueberschneiden sich: %s (%.2f mm3)' % (k, v))
+            probs.append('Parts intersect: %s (%.2f mm3)' % (k, v))
     return probs
 
 
@@ -280,7 +276,7 @@ def export_parts(design, folder, step=True, stl=True, assembly=True):
     out = []
     for occ in design.rootComponent.occurrences:
         comp = occ.component
-        if 'Referenz' in comp.name or comp.bRepBodies.count == 0:
+        if any(k in comp.name for k in PARTS_SKIP) or comp.bRepBodies.count == 0:
             continue
         fname = comp.name.replace(' ', '_')
         was_on = occ.isLightBulbOn
@@ -301,9 +297,9 @@ def export_parts(design, folder, step=True, stl=True, assembly=True):
         finally:
             occ.isLightBulbOn = was_on
     if assembly and step:
-        o = em.createSTEPExportOptions(os.path.join(folder, 'Dermatoskop_Baugruppe.step'), design.rootComponent)
+        o = em.createSTEPExportOptions(os.path.join(folder, '00_Assembly.step'), design.rootComponent)
         em.execute(o)
-        out.append('Dermatoskop_Baugruppe.step')
+        out.append('00_Assembly.step')
     return out
 
 
@@ -329,7 +325,7 @@ def update_info(inputs, design):
     params, info, err = derive(read_inputs(inputs), design)
     txt = '<br>'.join(info)
     if err:
-        txt += '<br><b>Achtung:</b> ' + '<br>'.join(err)
+        txt += '<br><b>Not allowed:</b> ' + '<br>'.join(err)
     box = adsk.core.TextBoxCommandInput.cast(inputs.itemById('info'))
     if box:
         box.formattedText = txt
@@ -340,38 +336,38 @@ class CreatedHandler(adsk.core.CommandCreatedEventHandler):
         try:
             design = adsk.fusion.Design.cast(app.activeProduct)
             cmd = args.command
-            cmd.okButtonText = 'Anwenden'
+            cmd.okButtonText = 'Apply'
             cmd.setDialogInitialSize(460, 720)
             inputs = cmd.commandInputs
             cur = current_values(design)
-            inputs.addTextBoxCommandInput('doc', '', 'Modell: <b>%s</b> (wird nicht gespeichert)' % app.activeDocument.name, 1, True)
+            inputs.addTextBoxCommandInput('doc', '', 'Model: <b>%s</b> (will not be saved)' % app.activeDocument.name, 1, True)
             for gi, (gname, items) in enumerate(GROUPS):
                 present = [it for it in items if it[0] in cur]
                 if not present:
                     continue
                 g = inputs.addGroupCommandInput('grp%d' % gi, gname)
-                g.isExpanded = gname.startswith('Akku')
+                g.isExpanded = gname.startswith('Battery')
                 for iid, _, label, tip in present:
                     lab = label
                     if iid in LIMITS:
-                        lab = '%s (%s bis %s)' % (label, fmt(LIMITS[iid][0]), fmt(LIMITS[iid][1]))
+                        lab = '%s (%s to %s)' % (label, fmt(LIMITS[iid][0]), fmt(LIMITS[iid][1]))
                     ci = g.children.addValueInput(iid, lab, 'mm', adsk.core.ValueInput.createByString('%.4g mm' % cur[iid]))
                     ci.tooltip = label
                     if tip:
                         ci.tooltipDescription = tip
-            inputs.addTextBoxCommandInput('info', 'Berechnet', '', 5, True)
+            inputs.addTextBoxCommandInput('info', 'Calculated', '', 5, True)
             ge = inputs.addGroupCommandInput('g_export', 'Export')
             ge.isExpanded = True
-            ge.children.addBoolValueInput('exp_step', 'STEP je Teil + Baugruppe', True, '', False)
-            ge.children.addBoolValueInput('exp_stl', 'STL je Teil', True, '', False)
-            ge.children.addStringValueInput('exp_dir', 'Ordner', default_folder(app.activeDocument.name))
+            ge.children.addBoolValueInput('exp_step', 'STEP per part + assembly', True, '', False)
+            ge.children.addBoolValueInput('exp_stl', 'STL per part', True, '', False)
+            ge.children.addStringValueInput('exp_dir', 'Folder', default_folder(app.activeDocument.name))
             update_info(inputs, design)
             for h, ev in ((ChangedHandler(), cmd.inputChanged), (ExecuteHandler(), cmd.execute),
                           (ValidateHandler(), cmd.validateInputs), (DestroyHandler(), cmd.destroy)):
                 ev.add(h)
                 handlers.append(h)
         except Exception:
-            ui.messageBox('Fehler:\n' + traceback.format_exc())
+            ui.messageBox('Error:\n' + traceback.format_exc())
 
 
 class ChangedHandler(adsk.core.InputChangedEventHandler):
@@ -403,27 +399,27 @@ class ExecuteHandler(adsk.core.CommandEventHandler):
             inputs = args.command.commandInputs
             params, info, err = derive(read_inputs(inputs), design)
             if err:
-                ui.messageBox('Nicht zulaessig, nichts geaendert:\n' + '\n'.join(err), 'Dermatoskop anpassen')
+                ui.messageBox('Not allowed, nothing changed:\n' + '\n'.join(err), 'Customize dermatoscope')
                 return
             changed, probs, reverted = apply_checked(design, params)
             if reverted:
-                ui.messageBox('Diese Kombination wuerde das Modell beschaedigen. Alle Werte wurden zurueckgesetzt.\n\n'
-                              + '\n'.join(probs[:15]), 'Dermatoskop anpassen')
+                ui.messageBox('This combination would damage the model. All values were reset.\n\n'
+                              + '\n'.join(probs[:15]), 'Customize dermatoscope')
                 return
             msg = []
-            msg.append('Geaendert:\n' + ('\n'.join(changed) if changed else '(nichts)'))
+            msg.append('Changed:\n' + ('\n'.join(changed) if changed else '(nothing)'))
             msg.append('\n'.join(info))
-            msg.append('Pruefung: Modell fehlerfrei, keine Ueberschneidungen.')
+            msg.append('Check: model rebuilds without errors, no intersections.')
             step = adsk.core.BoolValueCommandInput.cast(inputs.itemById('exp_step')).value
             stl = adsk.core.BoolValueCommandInput.cast(inputs.itemById('exp_stl')).value
             if step or stl:
                 folder = os.path.expanduser(adsk.core.StringValueCommandInput.cast(inputs.itemById('exp_dir')).value)
                 files = export_parts(design, folder, step, stl)
-                msg.append('Export nach %s:\n%s' % (folder, '\n'.join(files)))
-            msg.append('Dokument ist NICHT gespeichert. Rueckgaengig mit Cmd+Z.')
-            ui.messageBox('\n\n'.join(msg), 'Dermatoskop anpassen')
+                msg.append('Exported to %s:\n%s' % (folder, '\n'.join(files)))
+            msg.append('The document is NOT saved. Undo with Cmd+Z / Ctrl+Z.')
+            ui.messageBox('\n\n'.join(msg), 'Customize dermatoscope')
         except Exception:
-            ui.messageBox('Fehler:\n' + traceback.format_exc())
+            ui.messageBox('Error:\n' + traceback.format_exc())
 
 
 class DestroyHandler(adsk.core.CommandEventHandler):
@@ -435,19 +431,19 @@ def run(context):
     try:
         design = adsk.fusion.Design.cast(app.activeProduct)
         if not design or not design.userParameters.itemByName('Akku_D'):
-            ui.messageBox('Bitte zuerst das parametrische Dermatoskop-Modell (v5) oeffnen und aktivieren.', 'Dermatoskop anpassen')
+            ui.messageBox('Please open and activate the parametric dermatoscope model (v5) first.', 'Customize dermatoscope')
             return
         cd = ui.commandDefinitions.itemById(CMD_ID)
         if cd:
             cd.deleteMe()
-        cd = ui.commandDefinitions.addButtonDefinition(CMD_ID, 'Dermatoskop anpassen', 'Masse eingeben, Modell neu aufbauen, exportieren')
+        cd = ui.commandDefinitions.addButtonDefinition(CMD_ID, 'Customize dermatoscope', 'Enter dimensions, rebuild the model, export')
         h = CreatedHandler()
         cd.commandCreated.add(h)
         handlers.append(h)
         cd.execute()
         adsk.autoTerminate(False)
     except Exception:
-        ui.messageBox('Fehler:\n' + traceback.format_exc())
+        ui.messageBox('Error:\n' + traceback.format_exc())
 
 
 def stop(context):

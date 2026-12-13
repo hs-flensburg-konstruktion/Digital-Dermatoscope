@@ -3,7 +3,7 @@
 	"type":	"script",
 	"author":	"Mats Maacke",
 	"description":	{
-		"":	"Dermatoskop: Masse (Akku, Kamera, LED, Platine, Tubus) eingeben, Modell neu aufbauen, STEP/STL exportieren"
+		"":	"Dermatoscope: enter measured dimensions (battery, camera, board, light tube), rebuild the model, export STEP/STL"
 	},
 	"supportedOS":	"windows|mac",
 	"editEnabled":	true

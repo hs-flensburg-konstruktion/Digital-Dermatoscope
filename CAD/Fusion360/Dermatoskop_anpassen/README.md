@@ -1,7 +1,7 @@
 # Dermatoskop_anpassen (Fusion script)
 
 Input dialog for the parametric dermatoscope model. You enter only **measured dimensions** (battery, camera
-module, LED, XIAO board, light tube); clearances, clamping and preloads stay at the values of the tested model.
+module, XIAO board, light tube); the dialog is in English; clearances, clamping and preloads stay at the values of the tested model.
 The script derives all dependent sizes, rebuilds the model, checks the result and can export STEP/STL.
 
 Install: Fusion → Utilities → Add-Ins → Scripts and Add-Ins (Shift+S) → **+ → Add script from folder** → choose

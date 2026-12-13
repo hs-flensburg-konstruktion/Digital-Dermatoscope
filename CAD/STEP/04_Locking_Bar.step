@@ -9,8 +9,8 @@ FILE_DESCRIPTION(
 /* implementation_level */ '2;1');
 
 FILE_NAME(
-/* name */ '4_Riegel.step',
-/* time_stamp */ '2026-12-13T10:21:55+01:00',
+/* name */ '04_Locking_Bar.step',
+/* time_stamp */ '2026-12-13T13:27:39+01:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -397,15 +397,17 @@ SOLID_ANGLE_UNIT()
 #345=PRODUCT_DEFINITION_SHAPE('',$,#348);
 #346=SHAPE_REPRESENTATION('',(#212),#338);
 #347=PRODUCT_DEFINITION_CONTEXT('part definition',#352,'design');
-#348=PRODUCT_DEFINITION('2026-12-13-10-21-55-812','4 Riegel',#349,#347);
+#348=PRODUCT_DEFINITION('2026-12-13-13-27-39-360','04_Locking_Bar',#349,
+#347);
 #349=PRODUCT_DEFINITION_FORMATION('',$,#354);
-#350=PRODUCT_RELATED_PRODUCT_CATEGORY('4 Riegel','4 Riegel',(#354));
+#350=PRODUCT_RELATED_PRODUCT_CATEGORY('04_Locking_Bar','04_Locking_Bar',
+(#354));
 #351=APPLICATION_PROTOCOL_DEFINITION('international standard',
 'automotive_design',2009,#352);
 #352=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #353=PRODUCT_CONTEXT('part definition',#352,'mechanical');
-#354=PRODUCT('2026-12-13-10-21-55-812','4 Riegel',$,(#353));
+#354=PRODUCT('2026-12-13-13-27-39-360','04_Locking_Bar',$,(#353));
 #355=PRESENTATION_STYLE_ASSIGNMENT((#356));
 #356=SURFACE_STYLE_USAGE(.BOTH.,#357);
 #357=SURFACE_SIDE_STYLE('',(#358));
