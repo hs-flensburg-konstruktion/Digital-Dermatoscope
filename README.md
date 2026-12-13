@@ -42,6 +42,8 @@ device ecosystem inspired by the [Glia Otoscope](https://github.com/GliaX/Otosco
 | 05 | Handle housing | `05_Handle_Housing` | PETG, white | standing, rear end down |
 | 06 | LED aperture | `06_LED_Aperture` | PETG, black | tube end down |
 
+The numbering follows the CAD files: 00 is the complete assembly (`CAD/STEP/00_Assembly.step`); part 01, a skin-contact cap, was dropped during development.
+
 All parts are printed in **PETG** (heat resistance: the device is meant for use in hot climates and the XIAO heats up while streaming; PLA softens from about 55 °C).
 
 Overall length approx. 173 mm, max. diameter 43.2 mm.
