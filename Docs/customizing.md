@@ -1,6 +1,6 @@
 # Customizing the design to your parts
 
-Batteries, camera modules and LEDs differ slightly between suppliers, and every printer prints holes a little
+Batteries and camera modules differ slightly between suppliers, and every printer prints holes a little
 smaller or larger. The Fusion model is therefore fully parametric, and a small Fusion script,
 **Dermatoskop_anpassen** ("adapt dermatoscope"), lets you enter your measured dimensions in a dialog. The
 script works out all dependent sizes, rebuilds the model and can export new STEP and STL files.
@@ -20,10 +20,9 @@ Files:
    is not listed, click **+ → Add script from folder** and choose the `Dermatoskop_anpassen` folder.
 3. Run the script. The dialog asks only for **measured dimensions** and shows the current values; change only what you have measured.
 4. **Apply.** The model rebuilds in 1–2 s. Optionally tick the export boxes to get one STEP per part plus the
-   assembly and/or one STL per part (default folder: `Desktop/Dermatoskop_Export_<document>_<date>`).
+   assembly (`00_Assembly.step`) and/or one STL per part (default folder: `Desktop/Dermatoskop_Export_<document>_<date>`).
 
 The document is **not saved** by the script. Undo with Cmd/Ctrl+Z (one step) or close without saving.
-The dialog labels are in German; the table below gives the English meaning.
 
 ## Inputs (mm)
 
@@ -34,12 +33,9 @@ Only measured dimensions are entered. Clearances, clamping and preloads stay at 
 |---|---|---|---|
 | Battery (18650) | `Akku_D` | Battery diameter incl. wrap, measured with calipers | 17.5–19.0 |
 | | `Akku_L` | Battery length (grip grows with it) | 60–70 |
-| | `Akku_Wulst_L` | Cable relief length (dialog: *Freistich Akkukabel*): section from the start of the shaft without sleeve and clamping ribs, where the battery wires exit sideways; the ribs start behind it (default 33) | 20–45 |
+| | `Akku_Wulst_L` | Cable relief length: section from the start of the shaft without sleeve and clamping ribs, where the battery wires exit sideways; the ribs start behind it (default 33) | 20–45 |
 | Camera | `Kamera_Modul` | Edge length of the square camera PCB | 7.65–8.5 |
 | | `Kamera_Bohrung_D` | Lens bore diameter | 6.0–7.6 |
-| LED (5 mm) | `LED_D` | LED body diameter, measured just below the collar | 4.7–5.3 |
-| | `LED_Kragen_D` | Collar diameter (rim at the leg end) | 5.5–6.0 |
-| | `LED_Kragen_H` | Collar height | 0.6–1.6 |
 | XIAO board | `XIAO_L`, `XIAO_B`, `XIAO_Platine_Dicke` | Board length, width, thickness | 20.5–21.5, 17.5–18.2, 1.0–1.6 |
 | Light tube | `Tubus_Laenge` | Tube length (number of light traps adapts) | 40–60 |
 
@@ -51,15 +47,15 @@ Fixed values from the tested model (not adjustable in the dialog):
   (example: battery 18.5 → bore 19.5, ribs clamp on 18.7, rib height 0.4 mm)
 - Cable relief radius = bore / 2 + sleeve wall + 0.05 mm (sleeve and ribs fully removed there)
 - Camera pocket = module + 0.6 mm; spring-tongue preload 0.2 mm; camera on the device axis
-- LED bore = `LED_D` + 0.2 mm; the three snap hooks overlap the collar by 0.25 mm (automatically less for a very
-  narrow collar, minimum 0.15 mm)
+- LED: standard 5 mm LED, fixed in the model (body Ø5.0, collar Ø5.8 × 1.0 mm); bore 5.2 mm, the three snap hooks
+  overlap the collar by 0.25 mm. These values are not in the dialog; change them in *Modify → Change Parameters* if needed
 
 ## Only valid designs
 
 - Each field has an allowed range (shown in the field label). Outside it, **Apply** is disabled and the reason is
-  shown under *Berechnet* (calculated).
+  shown under *Calculated*.
 - Combination rules: battery bore 18–21 mm, camera pocket 8.25–9.1 mm, spring tongue and stop must not reach into
-  the lens bore, LED bore 5.0–5.6 mm, LED collar at least LED body + 0.5 mm.
+  the lens bore.
 - Safety net: after *Apply* the script checks the timeline, that every part is still one solid body, that no part
   changes its basic shape and that no new overlaps between parts appear. If any check fails, all values are reset
   automatically.
