@@ -50,7 +50,7 @@ Overall length approx. 173 mm, max. diameter 43.2 mm.
 
 ```
 CAD/
-  legacy/      earlier design states (v0, STL)
+  legacy/      earlier design states (v0 as STL, v2 as STEP)
   Fusion360/   native, fully editable source (Autodesk Fusion archive .f3d)
                + Dermatoskop_anpassen/ script to adapt the model to your parts
                + Dermatoskop_v5_customizable.zip (model + script in one download)
@@ -83,6 +83,14 @@ described in [Docs/customizing.md](Docs/customizing.md) and export new print fil
 The script cannot be stored inside the `.f3d` file, so model and script come as one download:
 [**Download Dermatoskop_v5_customizable.zip**](CAD/Fusion360/Dermatoskop_v5_customizable.zip?raw=true)
 (unzip, open the `.f3d`, then add the `Dermatoskop_anpassen` folder via Shift+S → **+ → Add script from folder**).
+
+## Design evolution
+
+| v0 | v2 | v3 | v4 | v5 |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="Images/design-evolution/v0_overview.png" height="110"> | <img src="Images/design-evolution/v2_freecad_assembly.png" height="220"> | <img src="Images/design-evolution/v3_fusion_concept.png" height="220"> | <img src="Images/design-evolution/v4_assembly_animation.gif" height="220"> | <img src="Images/renders/dermatoscope_v5_hero.png" height="220"> |
+| Original design: separate optics housing, battery compartment and lids | FreeCAD assembly: light tube with internal bayonet, optics insert, closed battery compartment with C-sleeve, locking bar (left: closed, right: section) | First Fusion concept: waisted handle, side switch, light tube bayonet directly in the handle | First printed version; assembly problems (XIAO slid in sideways, camera and SD card blocked) led to v5 | Current state: parametric, XIAO placed from above and held by a locking bar, camera centred, LED snap fingers |
+| [`CAD/legacy`](CAD/legacy) (STL) | [`CAD/legacy/v2`](CAD/legacy/v2) (STEP) | – | – | [`CAD`](CAD) |
 
 ## User test
 
