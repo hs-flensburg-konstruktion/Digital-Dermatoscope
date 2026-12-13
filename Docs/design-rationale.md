@@ -50,7 +50,7 @@ the layers. Only the round switch bore in the handle housing needs support. Deta
 
 ## 10. Parametric model with a customising script
 - **Problem:** Other builders will not find exactly the same battery, camera or LED.
-- **Solution:** The Fusion model is fully parametric, and the script `Dermatoskop_anpassen` asks only for measured dimensions and rebuilds the parts with fixed, tested clearances.
+- **Solution:** The Fusion model is fully parametric, and the script `Dermatoscope_customizer` asks only for measured dimensions and rebuilds the parts with fixed, tested clearances.
 - **Why:** The design can be adapted and rebuilt without CAD expertise. See [customizing.md](customizing.md).
 
 ## 11. Assembly without glue or screws
