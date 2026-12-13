@@ -69,15 +69,4 @@ release agent (e.g. glue stick), PETG bonds very strongly to it.
 
 1. Remove the brim and the supports (switch bore of the housing, overhangs of the optics plate), and check all edges for strings, especially in the bayonet channels of the housing.
 2. Test-fit the light tube before installing the electronics: it must turn into the bayonet and click into its end position.
-3. Test-fit the LED aperture in its Ø6.4 mm bore; if it is too tight, ream it lightly by hand with a 6.4 mm drill.
 
-## Fits used
-
-| Pairing | Nominal | Clearance |
-|---|---|---|
-| moving parts (bayonet) | – | 0.35 mm |
-| centring fits | – | 0.25 mm |
-| XIAO in the optics plate | – | 0.3 mm, lead-in chamfers 0.8 mm |
-| LED aperture | pin Ø6.3 in bore Ø6.4 | guided by groove and rib |
-| LED (Ø5 mm, collar Ø5.8 × 1 mm) | bore Ø5.2, 3 snap fingers around the collar | hooks overlap the collar by 0.25 mm, 0.1 mm radial and axial clearance |
-| battery clamping ribs | Ø18.7 nominal for Ø18.5 cell (measured) | printed holes come out slightly smaller, so the flexible ribs clamp lightly; shaft bore Ø19.5 |
