@@ -19,4 +19,8 @@ First, you solder a positive (red) wire to the anode (long leg) of the LED, and 
 Then you solder the red wire to the “3V3”-port on the ESP and the black wire to the “GRND”-port.
 Then you solder the red wires of the battery and the button together.
 The black wire of the button is then fixed to the “+”-port of the ESP, and the black wire of the battery to the “-“-port.
-![Soldering(1).jpeg](Images/assembly/Soldering(1).jpeg)
+
+![Soldering(1).jpeg](../Images/assembly/Soldering(1).jpeg)
+
+
+![Soldering(2).jpeg](../Images/assembly/Soldering(2).jpeg)
