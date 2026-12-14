@@ -47,6 +47,8 @@ opening) to get more room while fitting the ring and the nut, then push it back 
 > **TODO (Henry, [@Henry-2828](https://github.com/Henry-2828)):** document the wiring – photos of the soldered
 > connections (BAT pads, switch, LED with resistor) and a check of the table below against the real build.
 
+See [the soldering instruction](soldering-instruction.md) for the original wiring notes and photos.
+
 With the switch already in the housing, solder the JST-PH socket (E3) for the battery, the switch
 and the LED to the XIAO as shown below. Keep the housing next to the optics plate while soldering
 and leave the wires long enough to insert the plate later.
