@@ -81,7 +81,7 @@ the pin assignment of JST-PH batteries is not standardised.
 > **Caution:** the camera flex cable (24-pin FPC between the camera module and the expansion board) is very
 > sensitive. Do not bend it sharply, fold it or pull on it while unplugging the board and placing the camera;
 > hold the camera module and the boards by their edges. A damaged cable means no image
-> (see [known issues](known-issues.md), #8).
+> (see [known issues](known-issues.md), #7).
 
 1. **Unplug the Sense expansion board (with the camera attached) from the XIAO** (board-to-board
    connector). Leave the camera plugged into the expansion board.
