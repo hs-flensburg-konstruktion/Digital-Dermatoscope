@@ -43,3 +43,34 @@ Soldering iron, side cutter, wire stripper, deburring knife. A caliper helps to 
 ## Estimated total mass
 
 Printed parts **70 g measured** (all five parts of the v5 print; estimate ≈ 81 g) + battery ≈ 45–50 g + electronics ≈ 10 g → **≈ 130 g** (requirement: < 300 g). TODO: weigh the assembled prototype.
+
+## Estimated battery runtime
+
+Not measured yet – this is an estimate from the Seeed Studio data and the parts used.
+
+| Load | Current from the battery (3.7 V) | Basis |
+|---|---|---|
+| XIAO ESP32S3 Sense, Wi-Fi access point + live camera stream | ≈ 155 mA average, peaks ≈ 370 mA | Seeed wiki, "webcam web app" on battery power |
+| Extra load of this firmware (Wi-Fi power saving off, `WiFi.setSleep(false)`, saving photos/videos to the microSD card) | + 0 … 80 mA | assumption |
+| LED E5 (white, 5 mm) | ≈ 10 … 30 mA | depends on the wiring (directly on 3V3 or via D1 with 12 Ω) and the LED forward voltage |
+| **Total** | **≈ 170 … 260 mA, typically ≈ 210 mA** | |
+
+**Usable capacity:** the pack is rated 2600 mAh. The XIAO regulates the battery voltage down to 3.3 V
+with a linear regulator, so it stops working once the cell falls to about 3.4–3.5 V; together with
+tolerances of a low-cost cell this leaves roughly **1800–2200 mAh** that can really be used.
+
+**Runtime with continuous live streaming: about 7–13 h, typically ≈ 9–10 h.**
+With the device switched on but no browser connected, the draw drops to roughly 110–130 mA
+(more than 15 h). Switched off, the push button disconnects the battery, so there is no standby drain.
+
+How to measure it on your own build:
+
+1. Fully charge the battery (via the XIAO USB-C port with the switch on, or in an external 18650 charger).
+2. Close the device, switch it on, connect a phone to the `Dermatoscope` Wi-Fi and open the live preview.
+3. Keep the phone screen on (disable auto-lock) and note the time until the stream stops.
+
+Alternatively, put a multimeter (mA range) in series between the battery socket and the switch
+and read the current while streaming: runtime ≈ 0.8 × 2600 mAh / measured current.
+
+Sources: [Seeed wiki – XIAO ESP32S3 power consumption](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/),
+camera settings from `Firmware/Firmware_V4`.
