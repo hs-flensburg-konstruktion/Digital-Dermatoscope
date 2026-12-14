@@ -48,6 +48,8 @@ All parts are printed in **PETG** (heat resistance: the device is meant for use 
 
 Overall length approx. 173 mm, max. diameter 43.2 mm.
 
+Estimated battery runtime: **about 7–13 h of continuous live streaming** (typically ≈ 9–10 h; estimate, not yet measured – see [Docs/BOM.md](Docs/BOM.md#estimated-battery-runtime)).
+
 ## Repository structure
 
 ```
