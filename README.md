@@ -22,6 +22,14 @@ device ecosystem inspired by the [Glia Otoscope](https://github.com/GliaX/Otosco
 
 ## How it works
 
+1. **Power:** The 3.7 V / 2600 mAh Li-ion battery pack sits inside the grip. A latching push button on the thumb side switches the battery line to the XIAO ESP32S3 Sense. The battery is charged through the USB-C port of the XIAO.
+2. **Light:** A white 5 mm LED, powered by the XIAO, sits next to the camera in the optics plate. A black LED aperture directs its light into the tube.
+3. **Distance and stray light:** The black light tube is placed flat on the skin. It keeps the camera at a fixed distance, so the image stays in focus, and blocks ambient light. Saw-tooth grooves inside the tube catch stray reflections.
+4. **Image:** The OV3660 camera of the XIAO Sense sits centred on the device axis, directly below the handle, and looks through the tube at the skin.
+5. **Live view:** The firmware opens its own Wi-Fi access point. Connect a phone or laptop and open the web page to see the live image and to take photos and videos, which are saved on the microSD card. No app and no internet connection are needed.
+
+Functions and design solutions in detail:
+
 | Function | Solution |
 |---|---|
 | Hold the device | Waisted, one-hand handle housing with thumb rest; battery in the grip so the centre of mass sits in the hand |
@@ -29,7 +37,7 @@ device ecosystem inspired by the [Glia Otoscope](https://github.com/GliaX/Otosco
 | Illuminate the skin | One 5 mm LED next to the XIAO, held by three snap fingers over its collar and guided by a press-fit LED aperture |
 | Suppress stray light | Saw-tooth light-trap grooves inside the black light tube |
 | Capture and transmit the image | XIAO ESP32S3 Sense (camera + Wi-Fi), camera module fixed separately in the optics plate, lens on the device axis |
-| Power | 3.7 V / 2600 mAh 18650 pack with protection PCB and JST-PH plug; a matching female JST-PH connector is soldered to the XIAO BAT pads, so the battery is simply plugged in; latching push button |
+| Power | 3.7 V / 2600 mAh 18650 pack with protection PCB in the grip, connected to the XIAO BAT pads through a latching push button |
 | Assemble / repair without glue | Bayonet light tube clamps the optics plate (sandwich), XIAO held by a locking bar, camera by a spring tongue, LED aperture press-fit |
 
 ## Parts overview
@@ -48,7 +56,7 @@ All parts are printed in **PETG** (heat resistance: the device is meant for use 
 
 Overall length approx. 173 mm, max. diameter 43.2 mm.
 
-Estimated battery runtime: **about 7–13 h of continuous live streaming** (typically ≈ 9–10 h; estimate, not yet measured – see [Docs/BOM.md](Docs/BOM.md#estimated-battery-runtime)).
+Estimated battery runtime: **about 9–10 h of continuous live streaming** (calculated, not yet measured – see [Docs/BOM.md](Docs/BOM.md#estimated-battery-runtime)).
 
 ## Repository structure
 
@@ -77,10 +85,12 @@ LICENSES/      full licence texts
 
 ## Quick start
 
-1. Buy the parts in [Docs/BOM.md](Docs/BOM.md).
-2. Print the five parts with the settings in [Docs/printing.md](Docs/printing.md) – or open the ready plate `Printfiles/3MF/Dermatoscope_print_plate_220x220.3mf`.
-3. Assemble and wire following [Docs/assembly.md](Docs/assembly.md).
-4. Flash the firmware [Docs/Firmware.md](Docs/Firmware.md).
+1. Buy the parts in [Docs/BOM.md](Docs/BOM.md) (≈ 37 € incl. microSD card).
+2. Download the print files from [Printfiles/](Printfiles) – or the native CAD (Fusion `.f3d`, STEP) from [CAD/](CAD) if you want to change the design.
+3. Print the five parts in PETG with the settings in [Docs/printing.md](Docs/printing.md) – or open the ready plate `Printfiles/3MF/Dermatoscope_print_plate_220x220.3mf`.
+4. Solder battery, push button and LED following [Docs/soldering instruction.md](Docs/soldering%20instruction.md).
+5. Assemble the device following [Docs/assembly.md](Docs/assembly.md) (approx. 30 min including soldering).
+6. Flash the firmware following [Docs/Firmware.md](Docs/Firmware.md).
 
 Your battery, camera or LED is slightly different? Enter your measured dimensions in the Fusion script
 described in [Docs/customizing.md](Docs/customizing.md) and export new print files.
