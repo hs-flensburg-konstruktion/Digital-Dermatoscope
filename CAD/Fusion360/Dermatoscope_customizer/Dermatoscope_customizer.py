@@ -38,7 +38,7 @@ GROUPS = [
 # Only measured dimensions are entered; bores, pockets and clamping are calculated from them with these values.
 FIXED = {
     'Akku_Spiel_R': 0.5,          # battery bore = Akku_D + 1.0
-    'Klemm_Zugabe': 0.2,          # clamping-rib diameter = Akku_D + 0.2 (fitted with an 18.5 cell)
+    'Klemm_Zugabe': -0.2,         # clamping-rib diameter = Akku_D - 0.2 (0.2 mm interference, 2026-12-15)
     'Kamera_Spiel': 0.3,          # camera pocket = module + 0.6
     'Federzunge_Ueberstand': 0.5, # spring-tongue preload 0.2 mm
     'Kamera_X': 0.0,              # camera centred
@@ -51,7 +51,7 @@ FIXED_PARAMS = ('Akku_Spiel_R', 'Kamera_Spiel', 'Federzunge_Ueberstand', 'Kamera
 # Allowed ranges (mm). Tested in Fusion (2026-12-09, LED snap hooks 2026-12-11): at the limits the model rebuilds without errors,
 # no part falls apart, no new overlaps between parts, part topology unchanged.
 LIMITS = {
-    'Akku_D': (17.5, 19.0), 'Akku_L': (60.0, 70.0), 'Akku_Spiel_R': (0.2, 1.0), 'Klemm_Zugabe': (0.0, 0.6),
+    'Akku_D': (17.5, 19.0), 'Akku_L': (60.0, 70.0), 'Akku_Spiel_R': (0.2, 1.0), 'Klemm_Zugabe': (-0.6, 0.6),
     'Akku_Wulst_L': (20.0, 45.0),
     'Kamera_Modul': (7.65, 8.5), 'Kamera_Spiel': (0.12, 0.5), 'Kamera_Bohrung_D': (6.0, 7.6),
     'Kamera_X': (-1.0, 1.0), 'Federzunge_Ueberstand': (0.2, 0.65),

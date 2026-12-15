@@ -44,8 +44,8 @@ Only measured dimensions are entered. Clearances, clamping and preloads stay at 
 
 Fixed values from the tested model (not adjustable in the dialog):
 
-- Battery bore = `Akku_D` + 1.0 mm; clamping-rib diameter = `Akku_D` + 0.2 mm (allowance for print shrinkage)
-  (example: battery 18.5 → bore 19.5, ribs clamp on 18.7, rib height 0.4 mm)
+- Battery bore = `Akku_D` + 1.0 mm; clamping-rib diameter = `Akku_D` − 0.2 mm (0.2 mm interference on the diameter)
+  (example: battery 18.5 → bore 19.5, ribs clamp on 18.3, rib height 0.6 mm)
 - Cable relief radius = bore / 2 + sleeve wall + 0.05 mm (sleeve and ribs fully removed there)
 - Camera pocket = module + 0.6 mm; spring-tongue preload 0.2 mm; camera on the device axis
 - LED: standard 5 mm LED, fixed in the model (body Ø5.0, collar Ø5.8 × 1.0 mm); bore 5.2 mm, the three snap hooks
