@@ -125,3 +125,9 @@ The rib on the aperture must slide into the guide groove; this fixes its rotatio
 
 ## Disassembly
 In reverse order. Turn the light tube back and remove it; everything else comes apart by hand.
+
+## Dust cap for storage and transport
+When the device is not in use, the **dust cap (01)** replaces the light tube: turn the light tube back and remove it,
+put on the dust cap, align its three lugs with the bayonet channels and turn it until it clicks into its end position.
+It uses the same bayonet and the same pressure bumps as the light tube, so it also keeps the optics plate clamped
+and closes the front completely (camera lens and LED are protected from dust). Store the light tube separately.

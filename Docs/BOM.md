@@ -9,8 +9,9 @@ The real v5 print weighed 70 g in total,
 
 | No. | Part | Qty | Material | CAD volume | Mass (30 % infill) | Files |
 |---|---|---|---|---|---|---|
+| 01 | Dust cap (optional, replaces the light tube when the device is not in use) | 1 | PETG | 7.95 cm³ | ≈ 10 g | `CAD/STEP/01_Dust_Cap.step`, `Printfiles/STL/01_Dust_Cap.stl` |
 | 02 | Light tube | 1 | PETG, black | 14.0 cm³ | ≈ 18 g | `CAD/STEP/02_Light_Tube.step`, `Printfiles/STL/02_Light_Tube.stl` |
-| 03 | Optics plate | 1 | PETG | 6.0 cm³ | ≈ 7 g | `CAD/STEP/03_Optics_Plate.step`, `Printfiles/STL/03_Optics_Plate.stl` |
+| 03 | Optics plate | 1 | PETG | 6.6 cm³ | ≈ 8 g | `CAD/STEP/03_Optics_Plate.step`, `Printfiles/STL/03_Optics_Plate.stl` |
 | 04 | Locking bar | 1 | PETG | 0.26 cm³ | ≈ 0.3 g | `CAD/STEP/04_Locking_Bar.step`, `Printfiles/STL/04_Locking_Bar.stl` |
 | 05 | Handle housing | 1 | PETG, white | 46.4 cm³ | ≈ 56 g | `CAD/STEP/05_Handle_Housing.step`, `Printfiles/STL/05_Handle_Housing.stl` |
 | 06 | LED aperture | 1 | PETG, black | 0.05 cm³ | ≈ 0.1 g | `CAD/STEP/06_LED_Aperture.step`, `Printfiles/STL/06_LED_Aperture.stl` |

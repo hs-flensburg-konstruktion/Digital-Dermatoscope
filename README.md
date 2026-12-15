@@ -44,13 +44,14 @@ Functions and design solutions in detail:
 
 | # | Part | File | Material | Print orientation |
 |---|---|---|---|---|
+| 01 | Dust cap (optional) | `01_Dust_Cap` | PETG | closed floor down |
 | 02 | Light tube | `02_Light_Tube` | PETG, black | skin side down |
 | 03 | Optics plate | `03_Optics_Plate` | PETG | flat underside down |
 | 04 | Locking bar | `04_Locking_Bar` | PETG | flat |
 | 05 | Handle housing | `05_Handle_Housing` | PETG, white | standing, rear end down |
 | 06 | LED aperture | `06_LED_Aperture` | PETG, black | tube end down |
 
-The numbering follows the CAD files: 00 is the complete assembly (`CAD/STEP/00_Assembly.step`); part 01, a skin-contact cap, was dropped during development.
+The numbering follows the CAD files: 00 is the complete assembly (`CAD/STEP/00_Assembly.step`); part 01 is the dust cap, which replaces the light tube for storage and transport (same bayonet).
 
 All parts are printed in **PETG** (heat resistance: the device is meant for use in hot climates and the XIAO heats up while streaming; PLA softens from about 55 °C).
 

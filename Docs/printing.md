@@ -1,8 +1,10 @@
 # 3D-Printing Guide
 
-All parts are designed for FDM printing with **as few support structures as possible**.
+All parts are designed for FDM printing with **as few support structures as possible**. Since 2026-12-15 the optics plate prints without any support (45° roofs in the locking-bar grooves, 45° chamfer under the XIAO ledges), so only the switch bore of the handle housing needs support.
 
 ## Virtual print bed
+
+Note: the 3MF plates below still contain the optics plate as of 2026-12-13 (with small supports in the locking-bar grooves) and no dust cap. For the support-free plate, replace it with `Printfiles/STL/03_Optics_Plate.stl` in the slicer and add `01_Dust_Cap.stl` if needed.
 
 All five parts in their print orientation on a 220 × 220 mm bed
 (e.g. Prusa MK3/MK4, Bambu A1/P1, Ender 3). The ready-made plate is included as
@@ -22,7 +24,7 @@ parts in the slicer each time.
 | Perimeters / walls | 3 |
 | Top / bottom | 4 / 4 layers |
 | Infill | 30 % (all parts; grid or gyroid) |
-| Supports | in the switch bore of the handle housing (horizontal Ø12.2 mm hole) and partly on the optics plate (a few overhangs); none for the other parts |
+| Supports | only in the switch bore of the handle housing (horizontal Ø12.2 mm hole); none for the other parts (optics plate support-free since 2026-12-15) |
 | Brim | 5 mm for the handle housing (tall, small footprint), none for the others |
 | Elephant-foot compensation | 0.15 mm (keeps press fits and the bayonet at nominal size) |
 
@@ -50,6 +52,7 @@ including all settings is **`Printfiles/3MF/Dermatoscope_BambuStudio_H2S_PETG.3m
 |---|---|---|
 | all parts | **PETG** | The device is meant for use in high heat: PETG stays dimensionally stable up to about 75–80 °C, PLA softens from about 55 °C. The XIAO also heats up while streaming. PETG is tougher (drop test) and withstands alcohol disinfection better. |
 | Light tube, LED aperture | PETG **black, matte** | absorbs stray light |
+| Dust cap (optional) | PETG, any colour | – |
 | Handle housing, optics plate, locking bar | PETG, any colour (e.g. white) | – |
 
 PETG guide values: nozzle 230–245 °C, bed 70–85 °C, part cooling fan 30–50 %. On smooth PEI use a
@@ -59,14 +62,15 @@ release agent (e.g. glue stick), PETG bonds very strongly to it.
 
 | Part | Orientation | Why |
 |---|---|---|
+| 01 Dust cap | closed floor down | All walls vertical, the bayonet lugs have the same 45° chamfer as on the light tube, so no support. |
 | 02 Light tube | skin side down | The saw-tooth light traps and the 31° internal transition are then self-supporting. |
-| 03 Optics plate | flat underside down | The underside is the reference surface for the tube; the XIAO cheeks grow upwards. A few overhangs are printed with support. |
+| 03 Optics plate | flat underside down | The underside is the reference surface for the tube; the XIAO cheeks grow upwards. The locking-bar grooves have a 45° roof (only a 0.7 mm flat land at the groove bottom, where the bar rests) and the XIAO ledges a 45° chamfer underneath, so no support is needed. |
 | 04 Locking bar | flat | The bending load acts along the layers. |
 | 05 Handle housing | standing, rear end down | Round cross-section without supports; only the round switch bore needs support. |
 | 06 LED aperture | tube end down | small round part, roundest when printed standing |
 
 ## Post-processing
 
-1. Remove the brim and the supports (switch bore of the housing, overhangs of the optics plate), and check all edges for strings, especially in the bayonet channels of the housing.
+1. Remove the brim and the supports (switch bore of the housing), and check all edges for strings, especially in the bayonet channels of the housing.
 2. Test-fit the light tube before installing the electronics: it must turn into the bayonet and click into its end position.
 
